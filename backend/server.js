@@ -1,6 +1,6 @@
 /**
  * server.js
- * Production Express Entry Point for the FloodAI Threat Intelligence Platform.
+ * Production Express Entry Point for the Rainfludx Threat Intelligence Platform.
  */
 
 const fs = require("fs");
@@ -87,7 +87,7 @@ app.get("/api/health", async (req, res) => {
 
   res.json({
     status: "healthy",
-    service: "FloodAI Backend API",
+    service: "Rainfludx Backend API",
     version: "2.0.0",
     uptime: Math.floor(process.uptime()),
     database: {
@@ -118,7 +118,7 @@ app.use("/api/admin", adminRoutes);
 
 app.get("/", (req, res) => {
   res.json({
-    status: "FloodAI Threat Intelligence API running",
+    status: "Rainfludx Threat Intelligence API running",
     endpoints: [
       "/api/health",
       "/api/auth",
@@ -230,7 +230,7 @@ app.readyPromise = readyPromise;
 if (require.main === module) {
   readyPromise.finally(() => {
     app.listen(PORT, "0.0.0.0", () => {
-      console.log(`[FloodAI] Threat Intelligence Backend running on port ${PORT} (0.0.0.0)`);
+      console.log(`[Rainfludx] Threat Intelligence Backend running on port ${PORT} (0.0.0.0)`);
     });
   });
 }

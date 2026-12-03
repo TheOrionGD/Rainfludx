@@ -4,7 +4,7 @@
  * 
  * Safeguards:
  * 1. Creates full JSON backup in backend/backups/ before modifying any record.
- * 2. Strictly targets confirmed test data (@floodai.org, test tokens, orphaned test dispatches).
+ * 2. Strictly targets confirmed test data (@rainfludx.org, test tokens, orphaned test dispatches).
  * 3. Never touches legitimate registered accounts (e.g., verified user profiles).
  * 4. Preserves 10,000 ground-truth historical records in `floodrecords`.
  * 5. Provides referential integrity validation.
@@ -81,14 +81,14 @@ async function runCleanup(options = {}) {
   });
 
   // --- Step 2: Identify Test Alert Dispatches ---
-  // Criteria: recipient contains @floodai.org OR test FCM tokens OR userId not in legitimate users
+  // Criteria: recipient contains @rainfludx.org OR test FCM tokens OR userId not in legitimate users
   const allDispatches = await AlertDispatch.find({}).lean();
   const testDispatches = [];
   const keepDispatches = [];
 
   for (const d of allDispatches) {
     const isTestEmail = typeof d.recipient === "string" && (
-      d.recipient.includes("@floodai.org") ||
+      d.recipient.includes("@rainfludx.org") ||
       d.recipient.startsWith("qa_officer_") ||
       d.recipient.startsWith("operator_")
     );

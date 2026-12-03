@@ -113,7 +113,7 @@ router.post("/simulate-resident-flood", authenticateToken, async (req, res) => {
       directives = [
         "Move ground-floor items and electrical appliances above 1.5 meters immediately.",
         "Low-lying coastal residents within 1km of shoreline commence vertical evacuation.",
-        "Keep cell phone charged and monitor FloodAI emergency telemetry broadcast.",
+        "Keep cell phone charged and monitor Rainfludx emergency telemetry broadcast.",
       ],
     } = req.body;
 
@@ -279,7 +279,7 @@ router.post("/simulate-resident-flood", authenticateToken, async (req, res) => {
     if (channels.includes("sms")) {
       if (user.phone) {
         try {
-          const smsText = `[FloodAI SIMULATION] ${sanitizedSeverity.toUpperCase()}: Flood risk in ${location} (${probabilityPct}%). Directives: ${directives.slice(0, 2).join("; ")}`;
+          const smsText = `[Rainfludx SIMULATION] ${sanitizedSeverity.toUpperCase()}: Flood risk in ${location} (${probabilityPct}%). Directives: ${directives.slice(0, 2).join("; ")}`;
           const smsRes = await smsService.sendSms({
             to: user.phone,
             message: smsText,

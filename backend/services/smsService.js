@@ -39,7 +39,7 @@ class SmsService {
   }
 
   async sendOtp({ to, code }) {
-    const message = `[FloodAI] Your verification code is: ${code}. Valid for 10 minutes. Do not share this code.`;
+    const message = `[Rainfludx] Your verification code is: ${code}. Valid for 10 minutes. Do not share this code.`;
     return this.sendSms({ to, message });
   }
 
@@ -79,7 +79,7 @@ class SmsService {
 
   async sendViaBrevo(to, message) {
     const apiKey = process.env.BREVO_API_KEY;
-    const sender = process.env.BREVO_SMS_SENDER || "FloodAI";
+    const sender = process.env.BREVO_SMS_SENDER || "Rainfludx";
 
     try {
       const res = await axios.post(

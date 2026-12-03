@@ -1,5 +1,5 @@
 /* ===========================================================
-   FloodAI — Global Reactive State & Data Stores
+   Rainfludx — Global Reactive State & Data Stores
    =========================================================== */
 
 // Ground-truth Monitored Disaster Districts default catalogue
@@ -25,15 +25,15 @@ let isDataBootstrapped = false;
 let dataBootstrapPromise = null;
 
 let savedUser = null;
-let savedToken = localStorage.getItem('floodai-token') || null;
+let savedToken = localStorage.getItem('rainfludx-token') || null;
 try {
-  savedUser = JSON.parse(localStorage.getItem('floodai-user') || 'null');
+  savedUser = JSON.parse(localStorage.getItem('rainfludx-user') || 'null');
   // Strict Security: Purge any legacy dummy accounts, guest accounts, or unauthenticated sessions lacking valid JWT
   if (savedUser && (!savedToken || (savedUser.id && String(savedUser.id).startsWith('usr_') && !savedToken))) {
     savedUser = null;
     savedToken = null;
-    localStorage.removeItem('floodai-user');
-    localStorage.removeItem('floodai-token');
+    localStorage.removeItem('rainfludx-user');
+    localStorage.removeItem('rainfludx-token');
   }
 } catch (_) {
   savedUser = null;
@@ -100,13 +100,13 @@ if (typeof window !== 'undefined') {
 
 // Global Application State (Backing Store)
 const _rawState = {
-  theme: localStorage.getItem('floodai-theme') || 'dark',
-  accent: localStorage.getItem('floodai-accent') || 'ocean',
-  language: localStorage.getItem('floodai-lang') || 'en',
+  theme: localStorage.getItem('rainfludx-theme') || 'dark',
+  accent: localStorage.getItem('rainfludx-accent') || 'ocean',
+  language: localStorage.getItem('rainfludx-lang') || 'en',
   page: defaultStartPage, // Auto-routes to user role home screen if authenticated
   token: savedToken,
   user: savedUser,
-  fcmToken: localStorage.getItem('floodai-fcm-token') || null,
+  fcmToken: localStorage.getItem('rainfludx-fcm-token') || null,
   fcmPermission: (typeof Notification !== 'undefined') ? Notification.permission : 'unsupported',
   activeEngine: 'xgboost', // 'xgboost', 'random_forest', 'ensemble'
   apiHealthy: false,
@@ -119,8 +119,8 @@ const _rawState = {
   comparisonData: null,
   latestPrediction: null,
   latestThreatIntel: null,
-  onboardingCompleted: localStorage.getItem('floodai-onboarding-completed') === 'true',
-  sidebarCollapsed: localStorage.getItem('floodai-sidebar-collapsed') === 'true',
+  onboardingCompleted: localStorage.getItem('rainfludx-onboarding-completed') === 'true',
+  sidebarCollapsed: localStorage.getItem('rainfludx-sidebar-collapsed') === 'true',
   consentAccepted: false,
   consentModalViewed: false,
 };

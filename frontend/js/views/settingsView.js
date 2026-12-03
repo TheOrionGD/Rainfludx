@@ -358,7 +358,7 @@ async function saveSettingsNotifications() {
     const res = await api('/auth/preferences', 'PUT', { alertRadiusKm, channels });
     if (state.user) {
       state.user.preferences = res.preferences;
-      localStorage.setItem('floodai-user', JSON.stringify(state.user));
+      localStorage.setItem('rainfludx-user', JSON.stringify(state.user));
     }
     toast('✅ Notification preferences saved.');
   } catch (err) {

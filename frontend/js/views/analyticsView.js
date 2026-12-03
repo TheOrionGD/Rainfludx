@@ -1,5 +1,5 @@
 /**
- * FLOODAI — Climate Trends & Historical Analytics View
+ * RAINFLUDX — Climate Trends & Historical Analytics View
  * 24-year aggregated climate trends (2000–2023) from MongoDB Atlas analytics pipeline.
  */
 

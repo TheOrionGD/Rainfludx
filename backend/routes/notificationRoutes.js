@@ -81,7 +81,7 @@ router.post("/test-push", async (req, res) => {
     if (!token) return res.status(400).json({ error: "FCM token is required for test push" });
 
     const result = await fcmService.sendToToken(token, {
-      title: title || "FloodAI Test Notification",
+      title: title || "Rainfludx Test Notification",
       body: body || "Web Push notification delivery is active and operational.",
       data: { url: "/#alerts", type: "system_test" },
     });

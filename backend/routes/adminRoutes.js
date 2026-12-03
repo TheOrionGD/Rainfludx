@@ -1,6 +1,6 @@
 /**
  * adminRoutes.js
- * Administrative control center endpoints for FloodAI.
+ * Administrative control center endpoints for Rainfludx.
  * Strictly protected by requireRole(["admin"]).
  */
 

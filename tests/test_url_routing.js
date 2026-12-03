@@ -1,6 +1,6 @@
 /**
  * test_url_routing.js
- * Verification suite for FloodAI URL routing, session restoration, and
+ * Verification suite for Rainfludx URL routing, session restoration, and
  * role-based redirect logic.
  *
  * Run with: node tests/test_url_routing.js
@@ -11,7 +11,7 @@ const path = require('path');
 const fs = require('fs');
 
 console.log('🗺️  ========================================================');
-console.log('   FLOODAI URL ROUTING & SESSION RESTORE VERIFICATION');
+console.log('   RAINFLUDX URL ROUTING & SESSION RESTORE VERIFICATION');
 console.log('========================================================\n');
 
 let passCount = 0;

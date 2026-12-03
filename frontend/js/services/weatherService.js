@@ -1,5 +1,5 @@
 /* ===========================================================
-   FloodAI — WeatherService & WeatherRepository
+   Rainfludx — WeatherService & WeatherRepository
    Robust OpenWeather client with in-memory & localStorage caching,
    deduplication of in-flight requests, abort-stale-response logic,
    exponential backoff retries, and comprehensive error handling.
@@ -29,12 +29,12 @@ const WeatherService = {
   _getCache(key) {
     try {
       // Check localStorage
-      const item = localStorage.getItem(`floodai-wcache-${key}`);
+      const item = localStorage.getItem(`rainfludx-wcache-${key}`);
       if (!item) return null;
       const parsed = JSON.parse(item);
       const age = Date.now() - (parsed.cachedAt || 0);
       if (age > this.STALE_THRESHOLD_MS) {
-        localStorage.removeItem(`floodai-wcache-${key}`);
+        localStorage.removeItem(`rainfludx-wcache-${key}`);
         return null;
       }
       return {
@@ -50,7 +50,7 @@ const WeatherService = {
 
   _setCache(key, data) {
     try {
-      localStorage.setItem(`floodai-wcache-${key}`, JSON.stringify({
+      localStorage.setItem(`rainfludx-wcache-${key}`, JSON.stringify({
         data,
         cachedAt: Date.now()
       }));
@@ -59,7 +59,7 @@ const WeatherService = {
       try {
         for (let i = 0; i < localStorage.length; i++) {
           const k = localStorage.key(i);
-          if (k && k.startsWith('floodai-wcache-')) {
+          if (k && k.startsWith('rainfludx-wcache-')) {
             localStorage.removeItem(k);
           }
         }

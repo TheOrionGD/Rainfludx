@@ -1,6 +1,6 @@
 /**
  * i18nService.js
- * Comprehensive Multi-Language Internationalization Engine for FloodAI.
+ * Comprehensive Multi-Language Internationalization Engine for Rainfludx.
  * Supports:
  *   - English (en)
  *   - Hindi (hi)
@@ -15,7 +15,7 @@
 const I18N_DICTIONARIES = {
   en: {
     // Brand & Header
-    "brand_name": "FloodAI",
+    "brand_name": "Rainfludx",
     "disaster_intel": "AI Disaster Threat Intelligence Platform",
     "workspace_role": "Workspace Role",
     "switch_role": "Switch Role",
@@ -363,7 +363,7 @@ const I18N_DICTIONARIES = {
 
   es: {
     // Brand & Header
-    "brand_name": "FloodAI",
+    "brand_name": "Rainfludx",
     "disaster_intel": "Plataforma de Inteligencia ante Desastres por IA",
     "workspace_role": "Rol de Espacio",
     "switch_role": "Cambiar Rol",
@@ -450,7 +450,7 @@ const I18N_DICTIONARIES = {
 
   fr: {
     // Brand & Header
-    "brand_name": "FloodAI",
+    "brand_name": "Rainfludx",
     "disaster_intel": "Plateforme d'Intelligence Prédictive des Catastrophes IA",
     "workspace_role": "Rôle de l'Espace",
     "switch_role": "Changer de Rôle",
@@ -538,7 +538,7 @@ const I18N_DICTIONARIES = {
 
 class I18nService {
   constructor() {
-    this.currentLang = localStorage.getItem('floodai-lang') || 'en';
+    this.currentLang = localStorage.getItem('rainfludx-lang') || 'en';
   }
 
   getLanguage() {
@@ -551,7 +551,7 @@ class I18nService {
     }
     this.currentLang = langCode;
     try {
-      localStorage.setItem('floodai-lang', langCode);
+      localStorage.setItem('rainfludx-lang', langCode);
     } catch (_) {}
     document.documentElement.setAttribute('lang', langCode);
     this.translateDOM();

@@ -1,5 +1,5 @@
 /**
- * FLOODAI — Dynamic Climate Atmosphere & Location-Aware Weather Particle Engine
+ * RAINFLUDX — Dynamic Climate Atmosphere & Location-Aware Weather Particle Engine
  * High-performance, multi-layered HTML5 Canvas atmospheric rendering system.
  * Features:
  *  - 10 Climate Profiles: Clear/Sunny, Clouds/Overcast, Rain, Drizzle, Thunderstorm,
@@ -62,7 +62,7 @@ class ClimateParticleEngine {
 
     // User Configuration & Performance Settings
     this.settings = {
-      density: localStorage.getItem('floodai-particle-density') || 'balanced', // 'off' | 'low' | 'balanced' | 'high'
+      density: localStorage.getItem('rainfludx-particle-density') || 'balanced', // 'off' | 'low' | 'balanced' | 'high'
       isReducedMotion: false,
       allowLightning: true,
       manualOverrideCondition: null // null for auto-detect or 'rain'/'sunny'/etc.
@@ -139,8 +139,8 @@ class ClimateParticleEngine {
       return state.theme === 'light';
     }
     try {
-      if (typeof localStorage !== 'undefined' && localStorage.getItem('floodai-theme')) {
-        return localStorage.getItem('floodai-theme') === 'light';
+      if (typeof localStorage !== 'undefined' && localStorage.getItem('rainfludx-theme')) {
+        return localStorage.getItem('rainfludx-theme') === 'light';
       }
     } catch (_) {}
     return false;
@@ -155,8 +155,8 @@ class ClimateParticleEngine {
       accent = state.accent;
     }
     try {
-      if (typeof localStorage !== 'undefined' && localStorage.getItem('floodai-accent')) {
-        accent = localStorage.getItem('floodai-accent');
+      if (typeof localStorage !== 'undefined' && localStorage.getItem('rainfludx-accent')) {
+        accent = localStorage.getItem('rainfludx-accent');
       }
     } catch (_) {}
 
@@ -306,7 +306,7 @@ class ClimateParticleEngine {
   setDensity(density) {
     if (!['off', 'low', 'balanced', 'high'].includes(density)) return;
     this.settings.density = density;
-    localStorage.setItem('floodai-particle-density', density);
+    localStorage.setItem('rainfludx-particle-density', density);
     this.reconfigureActiveParticles();
   }
 

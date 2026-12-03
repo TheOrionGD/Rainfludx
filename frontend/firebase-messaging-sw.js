@@ -1,6 +1,6 @@
 /**
  * firebase-messaging-sw.js
- * Root Service Worker for FloodAI Web Push background notifications.
+ * Root Service Worker for Rainfludx Web Push background notifications.
  */
 
 try {
@@ -13,9 +13,9 @@ try {
 // Initialize Firebase with the project credentials
 const firebaseConfig = {
   apiKey: "AIzaSyCbk9iP9HPq4PhGqGLMHmv03OvUbh7rgfM",
-  authDomain: "floodai-24a0f.firebaseapp.com",
-  projectId: "floodai-24a0f",
-  storageBucket: "floodai-24a0f.firebasestorage.app",
+  authDomain: "rainfludx-24a0f.firebaseapp.com",
+  projectId: "rainfludx-24a0f",
+  storageBucket: "rainfludx-24a0f.firebasestorage.app",
   messagingSenderId: "552262034830",
   appId: "1:552262034830:web:2acedc1e393a34f6be30df",
 };
@@ -35,13 +35,13 @@ try {
 }
 
 function buildNotificationOptions(payload) {
-  const notificationTitle = payload.notification?.title || payload.data?.title || payload.title || "🚨 FloodAI Emergency Alert";
+  const notificationTitle = payload.notification?.title || payload.data?.title || payload.title || "🚨 Rainfludx Emergency Alert";
   const notificationOptions = {
     body: payload.notification?.body || payload.data?.body || payload.body || "Elevated flood hazard advisory detected in your monitored zone.",
     icon: payload.notification?.icon || payload.data?.icon || payload.icon || "/vendor/icons/icon-192.png",
     badge: "/vendor/icons/badge-72.png",
     vibrate: [300, 100, 300, 100, 400],
-    tag: payload.data?.district || payload.district || "floodai-alert",
+    tag: payload.data?.district || payload.district || "rainfludx-alert",
     renotify: true,
     requireInteraction: true,
     data: {
@@ -89,7 +89,7 @@ self.addEventListener("push", (event) => {
 // 3. Client window cross-message handler
 self.addEventListener("message", (event) => {
   if (event.data && event.data.type === "SHOW_NOTIFICATION") {
-    const title = event.data.title || "🚨 FloodAI Disaster Alert";
+    const title = event.data.title || "🚨 Rainfludx Disaster Alert";
     const options = event.data.options || {};
     event.waitUntil(self.registration.showNotification(title, options));
   }
@@ -107,7 +107,7 @@ self.addEventListener("notificationclick", (event) => {
 
   event.waitUntil(
     clients.matchAll({ type: "window", includeUncontrolled: true }).then((windowClients) => {
-      // Check if a FloodAI window is already open
+      // Check if a Rainfludx window is already open
       for (const client of windowClients) {
         if (client.url.includes(self.location.origin) && "focus" in client) {
           client.navigate(targetUrl);

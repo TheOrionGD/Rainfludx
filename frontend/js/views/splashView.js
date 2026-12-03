@@ -21,7 +21,7 @@ function renderSplash(root) {
         </div>
 
         <h1 style="font-family:var(--font-display); font-size:32px; font-weight:700; letter-spacing:-0.5px; margin-bottom:8px;">
-          FloodAI
+          Rainfludx
         </h1>
         <div style="font-family:var(--font-mono); font-size:12px; letter-spacing:1.8px; text-transform:uppercase; color:var(--accent-primary); font-weight:600; margin-bottom:24px;">
           AI Flood Prediction &amp; Threat Intelligence

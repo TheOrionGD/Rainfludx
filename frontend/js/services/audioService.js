@@ -1,5 +1,5 @@
 /* ===========================================================
-   FloodAI — Acoustic Synthesizer Siren Engine
+   Rainfludx — Acoustic Synthesizer Siren Engine
    Web Audio API Multi-Voice Tone Generator & Civil Defense Siren
    =========================================================== */
 
@@ -14,12 +14,12 @@ const AlertSound = (() => {
   // Read persisted sound state safely
   let enabled = true;
   try {
-    enabled = (typeof localStorage !== 'undefined') ? localStorage.getItem('floodai-sound') !== 'off' : true;
+    enabled = (typeof localStorage !== 'undefined') ? localStorage.getItem('rainfludx-sound') !== 'off' : true;
   } catch (_) {}
 
   let volume = 0.8;
   try {
-    const savedVol = typeof localStorage !== 'undefined' ? localStorage.getItem('floodai-volume') : null;
+    const savedVol = typeof localStorage !== 'undefined' ? localStorage.getItem('rainfludx-volume') : null;
     const parsed = parseFloat(savedVol);
     if (!isNaN(parsed) && parsed >= 0.05) {
       volume = parsed;
@@ -62,7 +62,7 @@ const AlertSound = (() => {
       // Ensure volume is finite and audible
       if (isNaN(volume) || volume <= 0.05) {
         volume = 0.8;
-        try { localStorage.setItem('floodai-volume', '0.8'); } catch (_) {}
+        try { localStorage.setItem('rainfludx-volume', '0.8'); } catch (_) {}
       }
 
       if (master) {
@@ -362,12 +362,12 @@ const AlertSound = (() => {
     get volume() { return volume; },
     setEnabled(v) {
       enabled = !!v;
-      try { localStorage.setItem('floodai-sound', enabled ? 'on' : 'off'); } catch (_) {}
+      try { localStorage.setItem('rainfludx-sound', enabled ? 'on' : 'off'); } catch (_) {}
       if (!enabled) stop();
     },
     setVolume(v) {
       volume = Math.max(0.05, Math.min(1, Number(v) || 0.8));
-      try { localStorage.setItem('floodai-volume', String(volume)); } catch (_) {}
+      try { localStorage.setItem('rainfludx-volume', String(volume)); } catch (_) {}
       if (master && ctx) {
         master.gain.setValueAtTime(volume, ctx.currentTime);
       }

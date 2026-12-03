@@ -1,5 +1,5 @@
 /**
- * FloodAI — Climate Background Service
+ * Rainfludx — Climate Background Service
  * 
  * Manages dynamic atmospheric environmental photography backgrounds.
  * Features:

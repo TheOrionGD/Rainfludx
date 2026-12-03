@@ -8,7 +8,7 @@ const axios = require(path.join(__dirname, '../backend/node_modules/axios'));
 const jwt = require(path.join(__dirname, '../backend/node_modules/jsonwebtoken'));
 
 const API_BASE = 'http://localhost:5000/api';
-const JWT_SECRET = process.env.JWT_SECRET || 'floodai_threat_intelligence_super_secret_key_2026';
+const JWT_SECRET = process.env.JWT_SECRET || 'rainfludx_threat_intelligence_super_secret_key_2026';
 
 let passed = 0;
 let failed = 0;
@@ -29,9 +29,9 @@ async function run() {
   console.log('====================================================');
 
   // Create simulated tokens for different roles
-  const adminToken = jwt.sign({ userId: '65f000000000000000000001', email: 'admin@floodai.org', role: 'admin' }, JWT_SECRET, { expiresIn: '1h' });
-  const analystToken = jwt.sign({ userId: '65f000000000000000000002', email: 'analyst@floodai.org', role: 'analyst' }, JWT_SECRET, { expiresIn: '1h' });
-  const residentToken = jwt.sign({ userId: '65f000000000000000000003', email: 'resident@floodai.org', role: 'user' }, JWT_SECRET, { expiresIn: '1h' });
+  const adminToken = jwt.sign({ userId: '65f000000000000000000001', email: 'admin@rainfludx.org', role: 'admin' }, JWT_SECRET, { expiresIn: '1h' });
+  const analystToken = jwt.sign({ userId: '65f000000000000000000002', email: 'analyst@rainfludx.org', role: 'analyst' }, JWT_SECRET, { expiresIn: '1h' });
+  const residentToken = jwt.sign({ userId: '65f000000000000000000003', email: 'resident@rainfludx.org', role: 'user' }, JWT_SECRET, { expiresIn: '1h' });
 
   // 1. Unauthenticated request to /api/admin/stats should be 401
   try {

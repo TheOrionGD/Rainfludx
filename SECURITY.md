@@ -2,7 +2,7 @@
 
 ## Supported Versions
 
-The FloodAI core team actively provides security updates and vulnerability patches for the following versions:
+The Rainfludx core team actively provides security updates and vulnerability patches for the following versions:
 
 | Version | Supported          |
 | ------- | ------------------ |
@@ -11,13 +11,13 @@ The FloodAI core team actively provides security updates and vulnerability patch
 
 ## Reporting a Vulnerability
 
-We take the security and integrity of the FloodAI planetary disaster intelligence platform seriously. If you discover a security vulnerability, we appreciate your help in disclosing it to us responsibly.
+We take the security and integrity of the Rainfludx planetary disaster intelligence platform seriously. If you discover a security vulnerability, we appreciate your help in disclosing it to us responsibly.
 
 ### How to Report
 Please **do not** file public GitHub issues for security vulnerabilities, secret leaks, or authorization flaws.
 
 Instead, report vulnerabilities privately by emailing:
-**`security@floodai.org`**
+**`security@rainfludx.org`**
 
 Please include in your report:
 1. **Description of the vulnerability**: What is the root cause and impact?

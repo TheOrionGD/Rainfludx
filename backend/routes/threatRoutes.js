@@ -124,7 +124,7 @@ async function resolveLocationTarget(params = {}) {
       try {
         const nomUrl = `https://nominatim.openstreetmap.org/search?q=${encodeURIComponent(queryName)}&format=json&limit=1`;
         const nomRes = await axios.get(nomUrl, {
-          headers: { "User-Agent": "FloodAI-ThreatEngine/2.5" },
+          headers: { "User-Agent": "Rainfludx-ThreatEngine/2.5" },
           timeout: 3000,
         });
         if (Array.isArray(nomRes.data) && nomRes.data.length > 0) {
@@ -420,7 +420,7 @@ router.get("/personal-intelligence", optionalToken, async (req, res) => {
         axios.get(`https://api.open-meteo.com/v1/elevation?latitude=${lat}&longitude=${lon}`, { timeout: 3500 }),
         EnvironmentalIntelligenceService.fetchZoneTelemetry(lat, lon, `${lat.toFixed(2)}_${lon.toFixed(2)}`),
         axios.get(`https://nominatim.openstreetmap.org/reverse?lat=${lat}&lon=${lon}&format=json`, {
-          headers: { "User-Agent": "FloodAI-ThreatIntel/2.5" },
+          headers: { "User-Agent": "Rainfludx-ThreatIntel/2.5" },
           timeout: 2500,
         }),
       ]);

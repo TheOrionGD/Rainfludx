@@ -1,7 +1,7 @@
 """
 validate_dataset.py
 -------------------
-Automated deterministic validation test for the FloodAI historical dataset.
+Automated deterministic validation test for the Rainfludx historical dataset.
 Verifies column schema, null counts, coordinate bounding boxes, physical
 hydrological value ranges, and target class balance.
 """
@@ -30,7 +30,7 @@ EXPECTED_DISTRICTS = [
 
 def validate():
     print("=" * 65)
-    print("       FLOODAI DATASET VALIDATION & INTEGRITY SUITE")
+    print("       RAINFLUDX DATASET VALIDATION & INTEGRITY SUITE")
     print("=" * 65)
     
     if not os.path.exists(DATASET_PATH):

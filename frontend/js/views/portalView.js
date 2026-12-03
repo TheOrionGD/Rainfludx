@@ -1,5 +1,5 @@
 /* ===========================================================
-   FloodAI — Resident & Citizen Safety Portal View
+   Rainfludx — Resident & Citizen Safety Portal View
    =========================================================== */
 
 async function renderPortal(root) {

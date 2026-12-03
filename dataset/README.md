@@ -1,7 +1,7 @@
-# FloodAI Historical Dataset Documentation
+# Rainfludx Historical Dataset Documentation
 
 ## Overview
-The FloodAI dataset (`dataset/flood_dataset.csv`) contains 10,000 historical observation records spanning from 2000 through 2023 across 10 vulnerable and flood-prone Indian districts.
+The Rainfludx dataset (`dataset/flood_dataset.csv`) contains 10,000 historical observation records spanning from 2000 through 2023 across 10 vulnerable and flood-prone Indian districts.
 
 The dataset is synthetically generated via `dataset/generate_dataset.py` using physical hydrological distributions (monsoon rainfall gamma modeling, tidal sea level variance, elevation offsets, and realistic drainage metrics). It serves as the reproducible ground truth for training both the Random Forest and XGBoost classifiers.
 

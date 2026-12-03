@@ -1,9 +1,9 @@
 @echo off
-title Stop FloodAI Services
+title Stop Rainfludx Services
 cd /d "%~dp0"
 
 echo =====================================================================
-echo                   Stopping FloodAI Services
+echo                   Stopping Rainfludx Services
 echo =====================================================================
 echo.
 
@@ -21,9 +21,9 @@ for %%P in (3000 5000 8000) do (
 
 echo.
 if %STOPPED% gtr 0 (
-    echo [OK] All FloodAI service processes stopped successfully.
+    echo [OK] All Rainfludx service processes stopped successfully.
 ) else (
-    echo [INFO] No active FloodAI service was found running on ports 3000, 5000, or 8000.
+    echo [INFO] No active Rainfludx service was found running on ports 3000, 5000, or 8000.
 )
 echo.
 ping 127.0.0.1 -n 3 >nul

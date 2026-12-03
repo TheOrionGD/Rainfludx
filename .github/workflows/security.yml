@@ -1,4 +1,4 @@
-name: FloodAI DevSecOps & Secret Scan
+name: Rainfludx DevSecOps & Secret Scan
 
 on:
   push:
@@ -23,7 +23,7 @@ jobs:
         with:
           node-version: 20
 
-      - name: Run FloodAI Secret Validation Suite
+      - name: Run Rainfludx Secret Validation Suite
         run: |
           node scripts/validation/validate_secrets.js
 

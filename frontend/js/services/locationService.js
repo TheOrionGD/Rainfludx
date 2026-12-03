@@ -1,5 +1,5 @@
 /* ===========================================================
-   FloodAI — Centralized Geolocation & Location Intelligence Service
+   Rainfludx — Centralized Geolocation & Location Intelligence Service
    =========================================================== */
 
 const GeoLocationService = {
@@ -52,7 +52,7 @@ const GeoLocationService = {
 
   loadCachedLocation() {
     try {
-      const raw = localStorage.getItem('floodai-user-location');
+      const raw = localStorage.getItem('rainfludx-user-location');
       if (raw) {
         const saved = JSON.parse(raw);
         const age = Date.now() - (saved._savedAt || 0);
@@ -117,7 +117,7 @@ const GeoLocationService = {
 
   saveLocationToCache(coords) {
     try {
-      localStorage.setItem('floodai-user-location', JSON.stringify({
+      localStorage.setItem('rainfludx-user-location', JSON.stringify({
         ...coords,
         _savedAt: Date.now()
       }));

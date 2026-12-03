@@ -1,5 +1,5 @@
 /* ===========================================================
-   FloodAI — Configuration & Constants
+   Rainfludx — Configuration & Constants
    =========================================================== */
 
 const API_BASE = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1'
@@ -10,9 +10,9 @@ const VAPID_PUBLIC_KEY = 'BN3I8ZCETqIkTnDgFJtECjU1GRpm07PbxY9HQBNhhwhwqZxdZ1eyPw
 
 const FIREBASE_CONFIG = {
   apiKey: "AIzaSyCbk9iP9HPq4PhGqGLMHmv03OvUbh7rgfM",
-  authDomain: "floodai-24a0f.firebaseapp.com",
-  projectId: "floodai-24a0f",
-  storageBucket: "floodai-24a0f.firebasestorage.app",
+  authDomain: "rainfludx-24a0f.firebaseapp.com",
+  projectId: "rainfludx-24a0f",
+  storageBucket: "rainfludx-24a0f.firebasestorage.app",
   messagingSenderId: "552262034830",
   appId: "1:552262034830:web:2acedc1e393a34f6be30df"
 };
@@ -53,7 +53,7 @@ const ROUTE_POLICIES = {
     isPublic: true,
     layout: 'public',
     requiredRoles: [],
-    description: 'Seven-screen guided immersion into FloodAI intelligence capabilities.'
+    description: 'Seven-screen guided immersion into Rainfludx intelligence capabilities.'
   },
   landing: {
     title: 'Platform Story',

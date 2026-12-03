@@ -1,8 +1,8 @@
-# FloodAI Security Policy & Threat Defense
+# Rainfludx Security Policy & Threat Defense
 
 ## 1. Security Architecture & Threat Defense
 
-FloodAI handles mission-critical civil defense telemetry, emergency sirens, and risk assessments. Security is integrated at every architectural boundary.
+Rainfludx handles mission-critical civil defense telemetry, emergency sirens, and risk assessments. Security is integrated at every architectural boundary.
 
 ```
 [ Browser / Citizen ]
@@ -45,4 +45,4 @@ The platform strictly isolates capabilities according to verified credentials:
 
 ## 4. Reporting a Vulnerability
 
-If you discover a security vulnerability within the FloodAI platform, please review our [SECURITY.md](../SECURITY.md) for responsible disclosure instructions. Do not file public GitHub issues for security vulnerabilities.
+If you discover a security vulnerability within the Rainfludx platform, please review our [SECURITY.md](../SECURITY.md) for responsible disclosure instructions. Do not file public GitHub issues for security vulnerabilities.

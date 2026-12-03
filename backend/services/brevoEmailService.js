@@ -20,7 +20,7 @@ class BrevoEmailService {
     this.smtpUser = process.env.BREVO_USER || null;
     this.smtpKey = process.env.BREVO_SMTP_KEY || null;
     this.senderEmail = process.env.BREVO_FROM_EMAIL || process.env.BREVO_SENDER_EMAIL || "godfrey.cs23@krct.ac.in";
-    this.senderName = process.env.BREVO_SENDER_NAME || "FloodAI Threat Intelligence";
+    this.senderName = process.env.BREVO_SENDER_NAME || "Rainfludx Threat Intelligence";
     this.smtpTransporter = null;
 
     this.initSmtp();
@@ -137,7 +137,7 @@ class BrevoEmailService {
 
     const htmlContent = `
       <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; background: #060B18; color: #EAF2FF; padding: 24px; border-radius: 12px; border: 1px solid #FF4D6A;">
-        <h2 style="color: #FF4D6A; margin-top: 0;">FloodAI Emergency Alert — ${riskLevel.toUpperCase()} RISK</h2>
+        <h2 style="color: #FF4D6A; margin-top: 0;">Rainfludx Emergency Alert — ${riskLevel.toUpperCase()} RISK</h2>
         <p style="font-size: 16px;"><b>Location:</b> ${district}</p>
         <p style="font-size: 16px;"><b>Modeled Flood Probability:</b> <span style="color: #33C7FF; font-weight: bold;">${probabilityPct}%</span></p>
         <div style="background: rgba(255,255,255,0.05); padding: 16px; border-radius: 8px; margin: 18px 0;">
@@ -150,7 +150,7 @@ class BrevoEmailService {
             : ""
         }
         <hr style="border: none; border-top: 1px solid rgba(255,255,255,0.1); margin: 24px 0;" />
-        <p style="font-size: 12px; color: #93A4C3;">This automated threat assessment was dispatched by FloodAI Early Warning System. Verify with local emergency services.</p>
+        <p style="font-size: 12px; color: #93A4C3;">This automated threat assessment was dispatched by Rainfludx Early Warning System. Verify with local emergency services.</p>
       </div>
     `;
 
@@ -158,15 +158,15 @@ class BrevoEmailService {
       to,
       subject,
       htmlContent,
-      textContent: `[FloodAI ${riskLevel} Alert] Location: ${district}. Probability: ${probabilityPct}%. ${message}`,
+      textContent: `[Rainfludx ${riskLevel} Alert] Location: ${district}. Probability: ${probabilityPct}%. ${message}`,
     });
   }
 
   async sendVerificationCode({ to, code }) {
-    const subject = "[FloodAI] Account Verification Code";
+    const subject = "[Rainfludx] Account Verification Code";
     const htmlContent = `
       <div style="font-family: Arial, sans-serif; max-width: 500px; margin: 0 auto; background: #060B18; color: #EAF2FF; padding: 24px; border-radius: 12px; border: 1px solid #33C7FF;">
-        <h2 style="color: #33C7FF;">FloodAI Account Verification</h2>
+        <h2 style="color: #33C7FF;">Rainfludx Account Verification</h2>
         <p>Use the following 6-digit code to complete your registration or verification:</p>
         <div style="font-size: 28px; font-weight: bold; letter-spacing: 4px; color: #1FE0A8; background: rgba(51,199,255,0.1); padding: 12px 20px; border-radius: 8px; text-align: center; margin: 20px 0;">
           ${code}
@@ -179,7 +179,7 @@ class BrevoEmailService {
       to,
       subject,
       htmlContent,
-      textContent: `Your FloodAI verification code is: ${code}`,
+      textContent: `Your Rainfludx verification code is: ${code}`,
     });
   }
 }

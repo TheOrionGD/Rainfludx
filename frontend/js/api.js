@@ -1,5 +1,5 @@
 /* ===========================================================
-   FloodAI — API Client & Dynamic Data Ingestion
+   Rainfludx — API Client & Dynamic Data Ingestion
    =========================================================== */
 
 async function api(endpoint, method = 'GET', body = null, requireAuth = true) {
@@ -29,14 +29,14 @@ async function checkApiHealth() {
   try {
     const h = await api('/health', 'GET', null, false);
     state.apiHealthy = true;
-    console.log('[FloodAI] Connected to backend API:', h.service);
+    console.log('[Rainfludx] Connected to backend API:', h.service);
     if (typeof connectNotificationStream === 'function' && typeof notificationEventSource !== 'undefined' && !notificationEventSource) {
       connectNotificationStream();
     }
     return true;
   } catch (e) {
     state.apiHealthy = false;
-    console.warn('[FloodAI] Backend API not reachable (running in resilient offline mode):', e.message);
+    console.warn('[Rainfludx] Backend API not reachable (running in resilient offline mode):', e.message);
     return false;
   }
 }

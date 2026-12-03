@@ -1,9 +1,9 @@
 # =====================================================================
-# FloodAI Platform — Render Blueprint (render.yaml)
+# Rainfludx Platform — Render Blueprint (render.yaml)
 # Multi-service Production Deployment Architecture:
-# 1. floodai-ai: Python Flask / Gunicorn ML Microservice
-# 2. floodai-backend: Node.js Express API & MongoDB Atlas Gateway
-# 3. floodai-frontend: Static Site Client Application
+# 1. rainfludx-ai: Python Flask / Gunicorn ML Microservice
+# 2. rainfludx-backend: Node.js Express API & MongoDB Atlas Gateway
+# 3. rainfludx-frontend: Static Site Client Application
 # =====================================================================
 
 services:
@@ -11,7 +11,7 @@ services:
   # 1. Python ML Microservice (XGBoost, SHAP, Groq Threat Intelligence)
   # -------------------------------------------------------------------
   - type: web
-    name: floodai-ai
+    name: rainfludx-ai
     env: python
     region: oregon
     plan: starter
@@ -36,7 +36,7 @@ services:
   # 2. Node.js Express Backend API
   # -------------------------------------------------------------------
   - type: web
-    name: floodai-backend
+    name: rainfludx-backend
     env: node
     region: oregon
     plan: starter
@@ -59,28 +59,28 @@ services:
       - key: ML_API_URL
         fromService:
           type: web
-          name: floodai-ai
+          name: rainfludx-ai
           property: host
       - key: INTERNAL_SERVICE_SECRET
         fromService:
           type: web
-          name: floodai-ai
+          name: rainfludx-ai
           envVarKey: INTERNAL_SERVICE_SECRET
       - key: CORS_ORIGIN
         fromService:
           type: web
-          name: floodai-frontend
+          name: rainfludx-frontend
           property: url
       - key: GROQ_API_KEY2
         sync: false
       - key: BREVO_API_KEY
         sync: false
       - key: BREVO_SENDER_EMAIL
-        value: alerts@floodai.org
+        value: alerts@rainfludx.org
       - key: BREVO_SENDER_NAME
-        value: FloodAI Threat Intelligence
+        value: Rainfludx Threat Intelligence
       - key: FIREBASE_PROJECT_ID
-        value: floodai-24a0f
+        value: rainfludx-24a0f
       - key: FIREBASE_SERVER_KEY
         sync: false
       - key: OPENWEATHER_API_KEY
@@ -90,7 +90,7 @@ services:
   # 3. Frontend Static Web Application
   # -------------------------------------------------------------------
   - type: web
-    name: floodai-frontend
+    name: rainfludx-frontend
     env: static
     rootDir: frontend
     buildCommand: echo "Static assets ready for deployment"

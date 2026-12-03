@@ -1,5 +1,5 @@
 /**
- * FLOODAI — Threat Prediction & Diagnostics View
+ * RAINFLUDX — Threat Prediction & Diagnostics View
  * XGBoost & Random Forest 14-telemetry feature sliders, SHAP waterfall explanation, Groq AI directives.
  */
 

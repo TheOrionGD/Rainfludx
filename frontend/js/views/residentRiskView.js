@@ -14,7 +14,7 @@
  */
 
 // Active reactive state for Coastal Intelligence
-let _coastalRadiusKm = parseInt(localStorage.getItem('floodai_coastal_radius_km'), 10) || 500;
+let _coastalRadiusKm = parseInt(localStorage.getItem('rainfludx_coastal_radius_km'), 10) || 500;
 let _coastalIntel = null;
 let _coastalActiveFilter = 'all';
 let _coastalSortOrder = 'risk_desc';
@@ -36,7 +36,7 @@ let _isCoastalRefreshing = false;
 window.setCoastalRadius = function(newRadiusKm) {
   const rad = Math.max(10, Math.min(1500, parseInt(newRadiusKm, 10) || 500));
   _coastalRadiusKm = rad;
-  localStorage.setItem('floodai_coastal_radius_km', String(rad));
+  localStorage.setItem('rainfludx_coastal_radius_km', String(rad));
 
   // Update slider and display if in DOM immediately for instant UI feedback
   const slider = document.getElementById('coastalRadiusSlider');
@@ -145,11 +145,11 @@ window.focusMapOnZone = function(lat, lon, zoneName) {
  * Pre-configures and navigates to the simulation page with this coastal zone
  */
 window.simulateZoneAlert = function(zoneId, zoneName, severity, lat, lon) {
-  sessionStorage.setItem('floodai_sim_target_zone_id', zoneId);
-  sessionStorage.setItem('floodai_sim_target_zone_name', zoneName);
-  sessionStorage.setItem('floodai_sim_target_severity', severity);
-  sessionStorage.setItem('floodai_sim_target_lat', String(lat));
-  sessionStorage.setItem('floodai_sim_target_lon', String(lon));
+  sessionStorage.setItem('rainfludx_sim_target_zone_id', zoneId);
+  sessionStorage.setItem('rainfludx_sim_target_zone_name', zoneName);
+  sessionStorage.setItem('rainfludx_sim_target_severity', severity);
+  sessionStorage.setItem('rainfludx_sim_target_lat', String(lat));
+  sessionStorage.setItem('rainfludx_sim_target_lon', String(lon));
   if (typeof goTo === 'function') {
     goTo('resident-simulation');
   }
@@ -472,7 +472,7 @@ function initOrUpdateCoastalMap(centerLat, centerLon, radiusKm, rankedZones = []
 
   // High-contrast Dark GIS Map Tiles (CartoDB Dark Matter)
   L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
-    attribution: '&copy; OpenStreetMap contributors &copy; CARTO &copy; FloodAI HydroGIS',
+    attribution: '&copy; OpenStreetMap contributors &copy; CARTO &copy; Rainfludx HydroGIS',
     subdomains: 'abcd',
     maxZoom: 19,
   }).addTo(_coastalLeafletMap);
@@ -620,7 +620,7 @@ async function fetchAndRenderCoastalIntelligence(isManualRefresh = false) {
         <div style="font-size:38px; margin-bottom:14px;">📍</div>
         <h3 style="font-size:19px; font-weight:700; margin-bottom:8px;">Location Permission Required for Coastal Flood Intelligence</h3>
         <p style="font-size:13.5px; color:var(--text-muted); max-width:520px; margin:0 auto 24px; line-height:1.6;">
-          FloodAI dynamically discovers coastal vulnerability zones and computes hydrodynamic propagation cascades across a 500 km radius specifically centered on your actual coordinates.
+          Rainfludx dynamically discovers coastal vulnerability zones and computes hydrodynamic propagation cascades across a 500 km radius specifically centered on your actual coordinates.
         </p>
         <div style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap;">
           <button class="glass-btn btn-primary" onclick="GeoLocationService.requestDeviceLocation().then(() => fetchAndRenderCoastalIntelligence(true))" style="gap:6px;">

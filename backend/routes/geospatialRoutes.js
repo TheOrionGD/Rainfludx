@@ -275,7 +275,7 @@ router.get("/inundation-layers", (req, res) => {
       inundation_severity: isLowElevation ? (isCoastal ? "High" : "Medium") : "Low",
       drainage_stress_pct: Math.round(100 - d.drainage_quality * 0.9),
       freshness: now.toISOString(),
-      source: "FloodAI Topographic Hydro-Model & Digital Elevation DEM",
+      source: "Rainfludx Topographic Hydro-Model & Digital Elevation DEM",
     };
   });
 
@@ -354,7 +354,7 @@ router.get("/climatic-intelligence", async (req, res) => {
 
   // Run external calls concurrently with aggressive timeouts so response is sub-second
   const osmPromise = axios.get(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lon}&zoom=14&addressdetails=1`, {
-    headers: { "User-Agent": "FloodAI-Disaster-Intelligence/2.0" },
+    headers: { "User-Agent": "Rainfludx-Disaster-Intelligence/2.0" },
     timeout: 3500,
   }).then(r => r.data).catch(err => {
     console.warn("[ClimaticIntel:OSM] Warning:", err.message);
@@ -542,7 +542,7 @@ router.get("/coastal-intelligence", async (req, res) => {
     try {
       const [osmRes, elevRes] = await Promise.allSettled([
         axios.get(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lon}&zoom=14&addressdetails=1`, {
-          headers: { "User-Agent": "FloodAI-GlobalCoastal/2.5" },
+          headers: { "User-Agent": "Rainfludx-GlobalCoastal/2.5" },
           timeout: 2500,
         }),
         axios.get(`https://api.open-meteo.com/v1/elevation?latitude=${lat}&longitude=${lon}`, { timeout: 2500 }),

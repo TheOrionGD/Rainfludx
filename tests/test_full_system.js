@@ -42,7 +42,7 @@ function assert(condition, testName, extra = "") {
 
 async function run() {
   console.log("=====================================================================");
-  console.log("       FLOODAI PLATFORM - FULL END-TO-END VERIFICATION    ");
+  console.log("       RAINFLUDX PLATFORM - FULL END-TO-END VERIFICATION    ");
   console.log("=====================================================================");
 
   // 1. Launch Python ML Microservice
@@ -148,7 +148,7 @@ async function run() {
     console.log(`      -> Model: "${aiIntel?.source_ai_model}"`);
 
     // Workflow D: User Registration, JWT & Isolation
-    const uniqueEmail = `qa_officer_${Date.now()}@floodai.org`;
+    const uniqueEmail = `qa_officer_${Date.now()}@rainfludx.org`;
     const regRes = await request(`http://127.0.0.1:${API_PORT}/api/auth/register`, {
       method: "POST",
       body: {

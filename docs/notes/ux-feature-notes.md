@@ -1,4 +1,4 @@
-# FloodAI UX & Feature Specification Notes
+# Rainfludx UX & Feature Specification Notes
 
 This document preserves the developer and UX enhancement backlog notes previously kept in root scratchpad.
 

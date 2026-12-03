@@ -1,5 +1,5 @@
 /**
- * FLOODAI — Geospatial Threat Intelligence Map View
+ * RAINFLUDX — Geospatial Threat Intelligence Map View
  * Leaflet map, GeoJSON district boundaries, inundation contours, live weather radar, and GPS proximity radius.
  */
 
@@ -682,7 +682,7 @@ function renderClimaticIntelligenceContent(container, data, lat, lon) {
         </div>
       </div>
 
-      <!-- FloodAI Localized Catchment Advisory -->
+      <!-- Rainfludx Localized Catchment Advisory -->
       <div class="glass" style="padding:18px; border-radius:14px; border:1px solid var(--panel-border); background:rgba(255,255,255,0.02);">
         <div style="display:flex; align-items:center; gap:8px; margin-bottom:12px;">
           <span style="color:#1FE0A8; font-size:16px;">🛡️</span>

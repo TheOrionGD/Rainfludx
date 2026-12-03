@@ -1,6 +1,6 @@
 /**
  * =====================================================================
- * FLOODAI — DISASTER THREAT INTELLIGENCE PLATFORM
+ * RAINFLUDX — DISASTER THREAT INTELLIGENCE PLATFORM
  * =====================================================================
  * 
  * ARCHITECTURE NOTICE:
@@ -38,4 +38,4 @@
  * =====================================================================
  */
 
-console.log('[FloodAI] Modular frontend architecture loaded from /frontend/js/');
+console.log('[Rainfludx] Modular frontend architecture loaded from /frontend/js/');

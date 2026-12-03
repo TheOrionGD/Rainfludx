@@ -83,7 +83,7 @@ function renderLanding(root) {
         </div>
         <div class="story-rail-item" onclick="scrollToChapter('ch-cta')" data-target="ch-cta">
           <span class="story-rail-dot"></span>
-          <span class="story-rail-label">09 // Experience FloodAI</span>
+          <span class="story-rail-label">09 // Experience Rainfludx</span>
         </div>
       </nav>
 
@@ -286,7 +286,7 @@ function renderLanding(root) {
           <span class="story-tag">MACHINE LEARNING ARCHITECTURE</span>
           <h2 class="story-title">Dual-Engine Decision Intelligence</h2>
           <p class="story-desc">
-            Rather than relying on a single fallible model, FloodAI cross-evaluates XGBoost Extreme Gradient Boosting alongside Random Forest Ensembles on every inference transaction.
+            Rather than relying on a single fallible model, Rainfludx cross-evaluates XGBoost Extreme Gradient Boosting alongside Random Forest Ensembles on every inference transaction.
           </p>
         </div>
 
@@ -567,7 +567,7 @@ function renderLanding(root) {
           <span class="story-tag">CIVIL DEFENSE ALARM MATRIX</span>
           <h2 class="story-title">Autonomous Multi-Channel Threat Dispatch</h2>
           <p class="story-desc">
-            When hazard probabilities cross emergency thresholds, FloodAI triggers synchronized advisories across web push, transactional email, and carrier SMS.
+            When hazard probabilities cross emergency thresholds, Rainfludx triggers synchronized advisories across web push, transactional email, and carrier SMS.
           </p>
         </div>
 
@@ -683,7 +683,7 @@ function renderLanding(root) {
           <span class="story-tag">THE FUTURE OF DISASTER RESILIENCE</span>
           
           <h2 class="text-gradient-shimmer" style="font-family:var(--font-display); font-size:clamp(2.4rem, 4.8vw, 4.2rem); font-weight:800; letter-spacing:-1.2px; margin-bottom:20px; line-height:1.14;">
-            Experience FloodAI Planetary Threat Intelligence
+            Experience Rainfludx Planetary Threat Intelligence
           </h2>
 
           <p style="font-size:17px; color:var(--text-secondary); max-width:680px; margin:0 auto 44px; line-height:1.75;">
@@ -719,7 +719,7 @@ function renderLanding(root) {
       <div class="story-floating-strip" id="storyFloatingStrip">
         <div style="display:flex; align-items:center; gap:10px;">
           <span class="hud-beacon"></span>
-          <span style="font-family:var(--font-mono); font-size:12px; font-weight:600; color:var(--cyber);">FloodAI Sentinel</span>
+          <span style="font-family:var(--font-mono); font-size:12px; font-weight:600; color:var(--cyber);">Rainfludx Sentinel</span>
           <span style="font-family:var(--font-mono); font-size:11px; color:var(--text-muted);" id="scrollPercentText">0%</span>
         </div>
 

@@ -1,6 +1,6 @@
 /**
  * backend/config/env.js
- * Centralized, validated environment configuration loader for FloodAI backend.
+ * Centralized, validated environment configuration loader for Rainfludx backend.
  * Enforces strict validation, fails fast on critical misconfigurations,
  * and guarantees secret values are never printed in logs or stack traces.
  */
@@ -30,10 +30,10 @@ const config = {
   port: parseInt(process.env.PORT, 10) || 5000,
   
   // Database
-  mongodbUri: process.env.MONGODB_URI || "mongodb://127.0.0.1:27017/floodai",
+  mongodbUri: process.env.MONGODB_URI || "mongodb://127.0.0.1:27017/rainfludx",
   
   // Security & Authentication
-  jwtSecret: process.env.JWT_SECRET || (isProduction ? null : "dev_jwt_secret_floodai_local_key_32chars"),
+  jwtSecret: process.env.JWT_SECRET || (isProduction ? null : "dev_jwt_secret_rainfludx_local_key_32chars"),
   jwtExpiresIn: process.env.JWT_EXPIRES_IN || "7d",
   internalServiceKey: process.env.INTERNAL_SERVICE_KEY || process.env.INTERNAL_SERVICE_SECRET || "",
   
@@ -49,7 +49,7 @@ const config = {
   // Push Notifications / VAPID
   vapidPublicKey: process.env.VAPID_PUBLIC_KEY || "",
   vapidPrivateKey: process.env.VAPID_PRIVATE_KEY || "",
-  vapidSubject: process.env.VAPID_SUBJECT || "mailto:admin@floodai.org",
+  vapidSubject: process.env.VAPID_SUBJECT || "mailto:admin@rainfludx.org",
   
   // Email / SMS Gateways
   brevoApiKey: process.env.BREVO_API_KEY || "",

@@ -1,6 +1,6 @@
 /**
  * test_reactive_ui_updates.js
- * Verification test suite for FloodAI Frontend Reactive State Management & UI Updates
+ * Verification test suite for Rainfludx Frontend Reactive State Management & UI Updates
  */
 
 const assert = require('assert');
@@ -8,7 +8,7 @@ const path = require('path');
 const fs = require('fs');
 
 console.log('🧪 ========================================================');
-console.log('   FLOODAI FRONTEND REACTIVE UI UPDATE TEST SUITE');
+console.log('   RAINFLUDX FRONTEND REACTIVE UI UPDATE TEST SUITE');
 console.log('========================================================\n');
 
 let passCount = 0;

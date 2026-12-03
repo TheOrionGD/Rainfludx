@@ -1,16 +1,16 @@
-# FloodAI Production Deployment Guide
+# Rainfludx Production Deployment Guide
 
-This guide details deploying the FloodAI architecture across cloud platforms (Render, Docker, Kubernetes, or self-hosted VMs).
+This guide details deploying the Rainfludx architecture across cloud platforms (Render, Docker, Kubernetes, or self-hosted VMs).
 
 ---
 
 ## 1. Cloud Architecture on Render (`render.yaml`)
 
-FloodAI includes a native multi-service deployment blueprint configured in `render.yaml`:
+Rainfludx includes a native multi-service deployment blueprint configured in `render.yaml`:
 
-- **`floodai-backend`**: Node.js Web Service on port 5000
-- **`floodai-ml`**: Python 3.10 Web Service on port 8000
-- **`floodai-frontend`**: Static Site serving `frontend/`
+- **`rainfludx-backend`**: Node.js Web Service on port 5000
+- **`rainfludx-ml`**: Python 3.10 Web Service on port 8000
+- **`rainfludx-frontend`**: Static Site serving `frontend/`
 
 ### Deploying via Render:
 1. Connect your GitHub repository to Render.

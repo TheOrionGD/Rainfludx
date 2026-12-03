@@ -1,5 +1,5 @@
 /**
- * FLOODAI — Application Shell, Layout, Navigation, Command Palette & Modals
+ * RAINFLUDX — Application Shell, Layout, Navigation, Command Palette & Modals
  * Features:
  *  - Clean Topbar Header (no cluttered screen tabs)
  *  - Desktop Command Palette (Ctrl+K / Cmd+K) with keyboard navigation
@@ -78,7 +78,7 @@ function handleRoleBadgeClick() {
 function toggleGlobalTheme() {
   state.theme = state.theme === 'dark' ? 'light' : 'dark';
   try {
-    localStorage.setItem('floodai-theme', state.theme);
+    localStorage.setItem('rainfludx-theme', state.theme);
   } catch (_) {}
   document.documentElement.classList.toggle('light', state.theme === 'light');
   const themeBtns = [document.getElementById('themeToggle'), document.getElementById('mobileThemeToggle')];
@@ -293,7 +293,7 @@ function renderSidebarNavigation() {
 
 function toggleSidebarCollapse() {
   state.sidebarCollapsed = !state.sidebarCollapsed;
-  localStorage.setItem('floodai-sidebar-collapsed', state.sidebarCollapsed);
+  localStorage.setItem('rainfludx-sidebar-collapsed', state.sidebarCollapsed);
   const sidebar = document.getElementById('saasSidebar');
   if (sidebar) sidebar.classList.toggle('collapsed', state.sidebarCollapsed);
 }
@@ -334,7 +334,7 @@ function renderShell() {
             </button>
             <div class="brand" onclick="goTo('home')" style="cursor:pointer; font-size:16px;">
               <span class="mark" style="width:28px; height:28px;">${iconWave()}</span>
-              <span class="brand-text">FloodAI</span>
+              <span class="brand-text">Rainfludx</span>
             </div>
           </div>
 
@@ -369,9 +369,9 @@ function renderShell() {
               <button class="icon-btn" onclick="openMobileMenu()" title="Open Navigation Menu" style="width:34px; height:34px; border-radius:8px; display:inline-flex; align-items:center; justify-content:center; cursor:pointer;">
                 <span style="font-size:16px;">☰</span>
               </button>
-              <div class="brand" onclick="goTo('home')" style="cursor:pointer; display:inline-flex; align-items:center; gap:6px; margin-right:4px;" title="FloodAI Overview">
+              <div class="brand" onclick="goTo('home')" style="cursor:pointer; display:inline-flex; align-items:center; gap:6px; margin-right:4px;" title="Rainfludx Overview">
                 <span class="mark" style="width:26px; height:26px;">${iconWave()}</span>
-                <span class="brand-text" style="font-weight:700; font-size:15px;">FloodAI</span>
+                <span class="brand-text" style="font-weight:700; font-size:15px;">Rainfludx</span>
               </div>
               <span style="color:var(--text-muted); opacity:0.6;">/</span>
               <span style="text-transform:capitalize; color:var(--text-secondary);">${isAuthenticated ? `${role} Workspace` : 'Public Portal'}</span>
@@ -505,7 +505,7 @@ function renderSharedModalsHtml() {
       <div class="mobile-drawer-content">
         <div class="mobile-drawer-header">
           <div class="brand" onclick="goTo('home'); closeMobileMenu();" style="cursor:pointer;">
-            <span class="mark">${iconWave()}</span> FloodAI
+            <span class="mark">${iconWave()}</span> Rainfludx
           </div>
           <button class="modal-close" onclick="closeMobileMenu()">✕</button>
         </div>
@@ -1256,7 +1256,7 @@ function renderFooter() {
   f.innerHTML = `
     <div class="footer-grid">
       <div>
-        <div class="brand"><span class="mark">${iconWave()}</span> FloodAI</div>
+        <div class="brand"><span class="mark">${iconWave()}</span> Rainfludx</div>
         <p style="color:var(--text-1); font-size:13px; margin-top:12px; max-width:340px; line-height:1.7;">
           AI Disaster Threat Intelligence &amp; Early Warning Platform fusing machine learning,
           topographic GIS, Digital Elevation Models, and automated multi-channel alert delivery.
@@ -1289,7 +1289,7 @@ function renderFooter() {
       </div>
     </div>
     <div style="text-align:center; color:var(--text-2); font-size:12px; margin-top:36px;">
-      © 2026 FloodAI Disaster Threat Intelligence Platform — Production Build v2.5 (Modular)
+      © 2026 Rainfludx Disaster Threat Intelligence Platform — Production Build v2.5 (Modular)
     </div>
   `;
 }
@@ -2016,7 +2016,7 @@ async function renderPermissionsModalContent() {
       <div class="eyebrow" style="margin-bottom:6px;">Life-Safety Compliance · Browser &amp; Sensor Access</div>
       <h2 style="font-family:var(--font-display); font-size:22px; margin:0 0 8px;">System Permissions &amp; Telemetry Access</h2>
       <p style="font-size:13px; color:var(--text-1); line-height:1.5; margin-bottom:16px;">
-        To calculate hyper-local catchment threats, route you to relief shelters, and sound emergency sirens, FloodAI requires explicit access to device sensors and broadcast channels.
+        To calculate hyper-local catchment threats, route you to relief shelters, and sound emergency sirens, Rainfludx requires explicit access to device sensors and broadcast channels.
       </p>
 
       <!-- Readiness Meter -->
@@ -2190,7 +2190,7 @@ function toggleAudioEngineFromModal() {
 }
 
 function renderPermissionBanner(context) {
-  if (sessionStorage.getItem('floodai-perm-dismissed') === '1') return '';
+  if (sessionStorage.getItem('rainfludx-perm-dismissed') === '1') return '';
   if (typeof Notification !== 'undefined' && Notification.permission === 'granted' && state.userLocation) return '';
 
   return `
@@ -2206,7 +2206,7 @@ function renderPermissionBanner(context) {
       </div>
       <div style="display:flex; gap:8px;">
         <button class="btn btn-sm btn-primary" onclick="openPermissionsModal()">Configure</button>
-        <button class="btn btn-sm btn-ghost" onclick="this.closest('#permPromptBanner').remove(); sessionStorage.setItem('floodai-perm-dismissed','1');">Dismiss</button>
+        <button class="btn btn-sm btn-ghost" onclick="this.closest('#permPromptBanner').remove(); sessionStorage.setItem('rainfludx-perm-dismissed','1');">Dismiss</button>
       </div>
     </div>
   `;

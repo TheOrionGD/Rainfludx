@@ -1,5 +1,5 @@
 /**
- * FLOODAI — Application Bootstrap & Orchestrator
+ * RAINFLUDX — Application Bootstrap & Orchestrator
  * v2.8.0 — URL-driven startup, session restoration, and route persistence.
  *
  * Startup sequence:
@@ -14,7 +14,7 @@
  */
 
 (async function bootstrapApp() {
-  console.log('[FloodAI] Initializing Modular Frontend Architecture v2.8...');
+  console.log('[Rainfludx] Initializing Modular Frontend Architecture v2.8...');
 
   // 0. Attach popstate handler immediately so Back/Forward work throughout the session
   if (typeof attachPopstateHandler === 'function') {
@@ -36,11 +36,11 @@
         const payload = JSON.parse(atob(parts[1]));
         if (payload.exp && payload.exp * 1000 < Date.now()) {
           // Expired — clear session silently
-          console.warn('[FloodAI] Stored JWT is expired. Clearing session.');
+          console.warn('[Rainfludx] Stored JWT is expired. Clearing session.');
           state.token = null;
           state.user = null;
-          localStorage.removeItem('floodai-token');
-          localStorage.removeItem('floodai-user');
+          localStorage.removeItem('rainfludx-token');
+          localStorage.removeItem('rainfludx-user');
         }
       }
     } catch (_) {}
@@ -103,41 +103,41 @@
       }
     }
   } catch (renderErr) {
-    console.error('[FloodAI] Initial shell render error:', renderErr);
+    console.error('[Rainfludx] Initial shell render error:', renderErr);
   }
 
   // 6. Check Backend API Connectivity
   try {
     await checkApiHealth();
   } catch (healthErr) {
-    console.warn('[FloodAI] API Health check warning:', healthErr.message);
+    console.warn('[Rainfludx] API Health check warning:', healthErr.message);
   }
 
   // 7. Dynamic Data Bootstrap (100% Data-Driven from MongoDB Atlas & ML microservice)
   try {
     await bootstrapDynamicData();
-    console.log(`[FloodAI] Successfully bootstrapped ${DISTRICTS.length} monitored disaster sectors.`);
+    console.log(`[Rainfludx] Successfully bootstrapped ${DISTRICTS.length} monitored disaster sectors.`);
 
     // Refresh views now that dynamic data stores are populated
     renderShell();
     renderPage();
   } catch (bootstrapErr) {
-    console.error('[FloodAI] Data bootstrap notice:', bootstrapErr.message);
+    console.error('[Rainfludx] Data bootstrap notice:', bootstrapErr.message);
   }
 
   // 8. Initialize Firebase Cloud Messaging
   try {
     initFirebase();
   } catch (fcmErr) {
-    console.warn('[FloodAI] Firebase messaging init warning:', fcmErr.message);
+    console.warn('[Rainfludx] Firebase messaging init warning:', fcmErr.message);
   }
 
   // 9. Check System Permissions Badge
   try {
     updatePermissionsHeaderBadge();
   } catch (permErr) {
-    console.warn('[FloodAI] Perms check warning:', permErr.message);
+    console.warn('[Rainfludx] Perms check warning:', permErr.message);
   }
 
-  console.log('[FloodAI] Platform is live and operational.');
+  console.log('[Rainfludx] Platform is live and operational.');
 })();

@@ -1,6 +1,6 @@
-# FloodAI Environment Variables Reference
+# Rainfludx Environment Variables Reference
 
-FloodAI strictly manages all sensitive configurations via environment variables. Populated secrets must **never** be committed to the repository.
+Rainfludx strictly manages all sensitive configurations via environment variables. Populated secrets must **never** be committed to the repository.
 
 ---
 
@@ -10,7 +10,7 @@ FloodAI strictly manages all sensitive configurations via environment variables.
 |---|---|---|---|---|
 | `PORT` | Integer | Optional | `5000` | Port for the Express backend server |
 | `NODE_ENV` | String | Optional | `development` | Runtime environment (`development`, `production`, `test`) |
-| `MONGODB_URI` | String | **Required in Prod** | `mongodb://127.0.0.1:27017/floodai` | MongoDB connection URI (Atlas or Local) |
+| `MONGODB_URI` | String | **Required in Prod** | `mongodb://127.0.0.1:27017/rainfludx` | MongoDB connection URI (Atlas or Local) |
 | `JWT_SECRET` | String | **Required in Prod** | (Generated in dev) | Cryptographic signing secret for user tokens (>= 32 chars) |
 | `JWT_EXPIRES_IN` | String | Optional | `7d` | JWT session validity duration |
 | `CORS_ORIGIN` | String | Optional | `*` | Allowed CORS origins (comma-separated for multi-domain) |

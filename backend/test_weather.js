@@ -14,7 +14,7 @@ const app = require("./server");
 
 async function runTests() {
   console.log("==================================================");
-  console.log("STARTING FLOODAI WEATHER API INTEGRATION TESTS");
+  console.log("STARTING RAINFLUDX WEATHER API INTEGRATION TESTS");
   console.log("==================================================");
 
   if (app.readyPromise) {

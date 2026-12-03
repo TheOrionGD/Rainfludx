@@ -1,6 +1,6 @@
-# FloodAI Local Development & Setup Guide
+# Rainfludx Local Development & Setup Guide
 
-This guide covers getting the FloodAI platform running locally for development and testing.
+This guide covers getting the Rainfludx platform running locally for development and testing.
 
 ## Prerequisites
 - **Node.js**: >= 18.x (v20 LTS recommended)
@@ -19,7 +19,7 @@ cd flood-ai-project
 ---
 
 ## 2. Environment Configuration
-FloodAI uses strict environment configuration. Copy the example templates:
+Rainfludx uses strict environment configuration. Copy the example templates:
 
 ```bash
 # 1. Root configuration (optional for system orchestration)

@@ -1,4 +1,4 @@
-name: FloodAI Continuous Integration (CI)
+name: Rainfludx Continuous Integration (CI)
 
 on:
   push:

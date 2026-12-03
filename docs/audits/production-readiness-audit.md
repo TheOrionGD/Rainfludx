@@ -1,4 +1,4 @@
-# FloodAI Production-Readiness & Security Audit Inventory
+# Rainfludx Production-Readiness & Security Audit Inventory
 
 **Date of Audit:** October 27, 2026  
 **Auditor:** Full-Stack Architect & Application Security Engineer  
@@ -29,7 +29,7 @@
 - **ISS-UI-01 (Medium):** Fragmented CSS Tokens. Styling rules in `frontend/index.html` duplicate tokens across light/dark themes and lack centralized Liquid Glass CSS custom properties.  
   *Remediation:* Create `frontend/styles/tokens.css` with unified variables for surfaces, border highlights, blur levels, shadows, and semantic risk states.
 - **ISS-UI-02 (Medium):** Missing High-Resolution Liquid Glass Background Asset. The interface previously used generic radial gradients without depth or bathymetric contours.  
-  *Remediation:* Generated and saved high-definition bathymetric background asset at `frontend/assets/backgrounds/floodai-liquid-glass.jpg`. Link through `--flood-bg-image`.
+  *Remediation:* Generated and saved high-definition bathymetric background asset at `frontend/assets/backgrounds/rainfludx-liquid-glass.jpg`. Link through `--flood-bg-image`.
 - **ISS-UI-03 (Low):** Backdrop filter degradation on low-power devices. Blur effects on nested cards can cause GPU lag without explicit fallback rules.  
   *Remediation:* Add `@supports not (backdrop-filter: blur(10px))` solid low-opacity fallbacks.
 - **ISS-UI-04 (Low):** Touch target sizing on mobile tab controls.  
@@ -46,7 +46,7 @@
 ### 2.3 Mock & Hardcoded Data
 - **ISS-MOCK-01 (High):** Client-Side Fake Prediction Scoring in Default State. Default `runPrediction()` in `app.js` used a weighted heuristic formula instead of strictly requiring backend ML service responses.  
   *Remediation:* Wire `runPrediction()` directly to authenticated Express backend `/api/predict` with transparent loading, error, and offline status indicators.
-- **ISS-MOCK-02 (Medium):** Hardcoded Admin Credentials in Login Form. Demo credentials (`admin@floodai.org` / `admin123`) were pre-filled in production login form inputs.  
+- **ISS-MOCK-02 (Medium):** Hardcoded Admin Credentials in Login Form. Demo credentials (`admin@rainfludx.org` / `admin123`) were pre-filled in production login form inputs.  
   *Remediation:* Remove hardcoded values from input attributes; require explicit user credential entry.
 - **ISS-MOCK-03 (Medium):** Static Sample Incident Rows. Fallback table in `index.html` contained static rows that could mask API connectivity failures.  
   *Remediation:* Clearly flag static fallback data with freshness badge and timestamp; attempt live `/api/floods` fetch first.

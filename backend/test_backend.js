@@ -1,6 +1,6 @@
 /**
  * test_backend.js
- * Comprehensive integration tests for FloodAI backend API:
+ * Comprehensive integration tests for Rainfludx backend API:
  * - Health Check
  * - Registration & JWT Authentication
  * - Protected /me & Preferences
@@ -15,7 +15,7 @@ const http = require("http");
 
 async function runTests() {
   console.log("==================================================");
-  console.log("STARTING FLOODAI BACKEND INTEGRATION TESTS");
+  console.log("STARTING RAINFLUDX BACKEND INTEGRATION TESTS");
   console.log("==================================================");
 
   if (app.readyPromise) {
@@ -76,7 +76,7 @@ async function runTests() {
     assert(climatic.data.catchment_threat && typeof climatic.data.catchment_threat.flood_probability_pct === "number", "Catchment flood threat modeled");
 
     // 4. Registration
-    const testEmail = `operator_${Date.now()}@floodai.org`;
+    const testEmail = `operator_${Date.now()}@rainfludx.org`;
     const reg = await request("/api/auth/register", {
       method: "POST",
       body: {

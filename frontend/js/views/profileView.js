@@ -40,7 +40,7 @@ const SUPPORTED_LANGUAGES = [
 
 function getPersonalProfile() {
   try {
-    const raw = localStorage.getItem('floodai-personal-profile');
+    const raw = localStorage.getItem('rainfludx-personal-profile');
     if (raw) return JSON.parse(raw);
   } catch (_) {}
 
@@ -178,7 +178,7 @@ function renderProfile(root) {
             </h3>
             
             <p style="font-size:13.5px; color:var(--text-secondary); line-height:1.6; margin:0 0 14px 0;">
-              FloodAI connects to satellite radar and upstream river sensors to scan atmospheric weather systems, upstream dam spillway surges, and cyclone tracks heading toward your coordinates from up to 1,000 km away.
+              Rainfludx connects to satellite radar and upstream river sensors to scan atmospheric weather systems, upstream dam spillway surges, and cyclone tracks heading toward your coordinates from up to 1,000 km away.
             </p>
 
             <div style="display:flex; gap:16px; font-family:var(--font-mono); font-size:11.5px; color:var(--text-muted); flex-wrap:wrap;">
@@ -207,7 +207,7 @@ function renderProfile(root) {
               <span>📋</span> Personal &amp; Residential Disaster Profile
             </h3>
             <p style="font-size:13px; color:var(--text-secondary); margin:0;">
-              Accurate personal, locality, and household parameters allow FloodAI to calculate your precise inundation vulnerability index.
+              Accurate personal, locality, and household parameters allow Rainfludx to calculate your precise inundation vulnerability index.
             </p>
           </div>
           <button class="glass-btn btn-primary" onclick="savePersonalProfile()" style="font-size:13px; padding:8px 22px; gap:8px;">
@@ -593,7 +593,7 @@ function savePersonalProfile() {
     alertSiren: true
   };
 
-  localStorage.setItem('floodai-personal-profile', JSON.stringify(updated));
+  localStorage.setItem('rainfludx-personal-profile', JSON.stringify(updated));
 
   // Sync to state.user so all views (simulation, risk) pick up latest contact data
   if (state.user) {
@@ -603,7 +603,7 @@ function savePersonalProfile() {
     if (updated.phone)    state.user.phone = updated.phone;
     state.user.locality   = updated.locality || updated.city || '';
     state.user.phoneVerified = updated.phoneVerified;
-    localStorage.setItem('floodai-user', JSON.stringify(state.user));
+    localStorage.setItem('rainfludx-user', JSON.stringify(state.user));
   }
 
   toast('✅ Personal data & flood resilience profile saved successfully!');
@@ -672,7 +672,7 @@ function acquireDeviceGpsForProfile() {
 
 function setProfileTheme(mode) {
   state.theme = mode;
-  localStorage.setItem('floodai-theme', mode);
+  localStorage.setItem('rainfludx-theme', mode);
   document.documentElement.classList.toggle('light', mode === 'light');
   toast(`Theme switched to ${mode.toUpperCase()} mode.`);
   renderProfile(document.getElementById('pageRoot'));

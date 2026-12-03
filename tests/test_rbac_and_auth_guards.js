@@ -1,6 +1,6 @@
 /**
  * test_rbac_and_auth_guards.js
- * Verification test suite for FloodAI Route-Based Access Control (RBAC),
+ * Verification test suite for Rainfludx Route-Based Access Control (RBAC),
  * Authentication Guards, and Complete Elimination of Dummy / Guest Accounts.
  */
 
@@ -9,7 +9,7 @@ const path = require('path');
 const fs = require('fs');
 
 console.log('🛡️  ========================================================');
-console.log('   FLOODAI RBAC & AUTHENTICATION GUARD VERIFICATION SUITE');
+console.log('   RAINFLUDX RBAC & AUTHENTICATION GUARD VERIFICATION SUITE');
 console.log('========================================================\n');
 
 let passCount = 0;
@@ -150,7 +150,7 @@ function runTests() {
   });
 
   it('Allows administrator clearance across all platforms and operational workspaces', () => {
-    state.user = { id: 'usr_adm_789', role: 'admin', email: 'commander@floodai.gov' };
+    state.user = { id: 'usr_adm_789', role: 'admin', email: 'commander@rainfludx.gov' };
     state.token = 'jwt_valid_test_token_admin';
 
     const allPages = ['admin-ops', 'analyst-predict', 'resident-risk', 'portal', 'profile', 'home', 'map'];
@@ -182,7 +182,7 @@ function runTests() {
   });
 
   it('Includes role-appropriate pages for authenticated accounts', () => {
-    state.user = { id: 'usr_adm_1', role: 'admin', email: 'adm@floodai.org' };
+    state.user = { id: 'usr_adm_1', role: 'admin', email: 'adm@rainfludx.org' };
     state.token = 'jwt_token';
 
     const accessible = getAccessiblePages();
@@ -223,22 +223,22 @@ function runTests() {
 
   it('Purges legacy unauthenticated dummy/guest accounts from localStorage on startup', () => {
     // Simulate legacy storage containing dummy user without JWT token
-    localStorage.setItem('floodai-user', JSON.stringify({
+    localStorage.setItem('rainfludx-user', JSON.stringify({
       id: 'usr_admin_legacy',
       displayName: 'Guest Administrator',
       role: 'admin',
-      email: 'admin@floodai.org'
+      email: 'admin@rainfludx.org'
     }));
-    localStorage.removeItem('floodai-token');
+    localStorage.removeItem('rainfludx-token');
 
     // Run purging logic
-    const savedUser = JSON.parse(localStorage.getItem('floodai-user'));
-    const savedToken = localStorage.getItem('floodai-token');
+    const savedUser = JSON.parse(localStorage.getItem('rainfludx-user'));
+    const savedToken = localStorage.getItem('rainfludx-token');
     if (savedUser && (!savedToken || (savedUser.id && String(savedUser.id).startsWith('usr_') && !savedToken))) {
-      localStorage.removeItem('floodai-user');
+      localStorage.removeItem('rainfludx-user');
     }
 
-    assert.strictEqual(localStorage.getItem('floodai-user'), null, 'Legacy dummy user without JWT must be purged');
+    assert.strictEqual(localStorage.getItem('rainfludx-user'), null, 'Legacy dummy user without JWT must be purged');
   });
 
   console.log('\n========================================================');

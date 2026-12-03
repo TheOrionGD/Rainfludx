@@ -165,7 +165,7 @@ router.post("/google/login", async (req, res) => {
     // Restrict activity if account is not registered in the database
     if (!user) {
       return res.status(404).json({
-        error: "No registered FloodAI account found for this Google email. You need to first create an account.",
+        error: "No registered Rainfludx account found for this Google email. You need to first create an account.",
         notFound: true,
       });
     }

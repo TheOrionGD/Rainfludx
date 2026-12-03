@@ -1,7 +1,7 @@
-# FloodAI System Architecture
+# Rainfludx System Architecture
 
 ## 1. System Overview
-FloodAI is a planetary-scale disaster threat intelligence platform that combines dual machine learning models (XGBoost & Random Forest), real-time atmospheric telemetry (OpenWeather API), geospatial GIS mapping (Leaflet), emergency acoustic siren synthesis (Web Audio API), and multi-channel civil defense dispatches (Web Push / SMS / Email).
+Rainfludx is a planetary-scale disaster threat intelligence platform that combines dual machine learning models (XGBoost & Random Forest), real-time atmospheric telemetry (OpenWeather API), geospatial GIS mapping (Leaflet), emergency acoustic siren synthesis (Web Audio API), and multi-channel civil defense dispatches (Web Push / SMS / Email).
 
 ```mermaid
 graph TD

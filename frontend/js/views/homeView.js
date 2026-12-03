@@ -1,5 +1,5 @@
 /* ===========================================================
-   FloodAI — Home View (Overview, Scrolltelling & Personas)
+   Rainfludx — Home View (Overview, Scrolltelling & Personas)
    =========================================================== */
 
 async function renderHome(root) {
@@ -50,7 +50,7 @@ async function renderHome(root) {
         <div class="eyebrow">Disaster Threat Intelligence</div>
         <h1>AI-Driven Threat Intelligence <span class="grad">before the water rises.</span></h1>
         <p>
-          FloodAI fuses live OpenWeather telemetry, authoritative district boundaries,
+          Rainfludx fuses live OpenWeather telemetry, authoritative district boundaries,
           XGBoost + Random Forest machine learning models, and Groq LLM situational directives into an operational early warning platform.
         </p>
         <div class="btn-row">
@@ -226,7 +226,7 @@ async function renderHome(root) {
     <section class="block" style="margin-top:54px;">
       <div class="block-head" style="text-align:center; max-width:760px; margin:0 auto 36px;">
         <div class="eyebrow" style="justify-content:center;">Mission Architecture &amp; Methodology</div>
-        <h2 class="block-title" style="font-size:32px;">How FloodAI Predicts &amp; Protects</h2>
+        <h2 class="block-title" style="font-size:32px;">How Rainfludx Predicts &amp; Protects</h2>
         <p style="color:var(--text-1); font-size:14px; margin-top:8px;">
           Scroll through the 6-stage operational pipeline: from Doppler radar and river stage ingestion to gradient-boosted explainability and multi-channel evacuation dispatch.
         </p>
@@ -245,7 +245,7 @@ async function renderHome(root) {
             <h3>Understanding the Inundation Threat</h3>
             <p>Urban flooding from sudden monsoonal cloudbursts, low-lying drainage failure, and rapid catchment swelling develops within minutes. Traditional municipal alerts are reactive because river gauges only detect water after riverbanks breach.</p>
             <div class="story-step-highlight">
-              ⚠️ <b>Core Challenge:</b> Conventional sirens sound only when water reaches streets. FloodAI predicts dangerous catchment swelling 3 to 12 hours in advance.
+              ⚠️ <b>Core Challenge:</b> Conventional sirens sound only when water reaches streets. Rainfludx predicts dangerous catchment swelling 3 to 12 hours in advance.
             </div>
             <div class="mobile-scene" id="mobileScene1"></div>
           </div>
@@ -303,7 +303,7 @@ async function renderHome(root) {
               <span style="font-family:var(--font-mono); font-size:10px; color:#FF4D6A; background:rgba(255,77,106,0.08); padding:2px 8px; border-radius:4px; border:1px solid rgba(255,77,106,0.2);">🔊 880Hz Siren</span>
             </div>
             <h3>Multi-Channel Automated Early Warnings</h3>
-            <p>When modeled flood risk breaches severe thresholds, FloodAI dispatches synchronized alerts across W3C Web Push, Brevo Transactional Email, Cellular SMS, and acoustic sirens to ensure messages reach citizens even during grid interruptions.</p>
+            <p>When modeled flood risk breaches severe thresholds, Rainfludx dispatches synchronized alerts across W3C Web Push, Brevo Transactional Email, Cellular SMS, and acoustic sirens to ensure messages reach citizens even during grid interruptions.</p>
             <div class="story-step-highlight">
               🚨 <b>Failover Delivery:</b> 15-minute deduplication window with background service worker offline persistence.
             </div>
@@ -320,7 +320,7 @@ async function renderHome(root) {
             <h3>Preparedness, Evacuation &amp; Operational Response</h3>
             <p>Citizens receive plain-language guidance, emergency supply checklists, and one-tap SOS emergency sirens. Municipal commanders monitor real-time incident queues with deduplication and cooldown controls.</p>
             <div class="story-step-highlight">
-              🛡️ <b>The FloodAI Promise:</b> Zero blind spots. Actionable intelligence delivered before the first centimeter of floodwater rises.
+              🛡️ <b>The Rainfludx Promise:</b> Zero blind spots. Actionable intelligence delivered before the first centimeter of floodwater rises.
             </div>
             <div class="mobile-scene" id="mobileScene6"></div>
           </div>

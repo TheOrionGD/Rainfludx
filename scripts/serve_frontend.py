@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-FloodAI — SPA-Aware Development HTTP Server
+Rainfludx — SPA-Aware Development HTTP Server
 Serves the frontend directory with proper SPA (Single Page Application) support.
 
 For any URL path that maps to a client-side route (not a real file),
@@ -87,10 +87,10 @@ class SpaRequestHandler(http.server.SimpleHTTPRequestHandler):
 if __name__ == "__main__":
     os.chdir(FRONTEND_DIR)
     with socketserver.TCPServer(("", PORT), SpaRequestHandler) as httpd:
-        print(f"[FloodAI Dev Server] Serving frontend at http://localhost:{PORT}")
-        print(f"[FloodAI Dev Server] SPA route rewriting enabled (index.html fallback)")
-        print(f"[FloodAI Dev Server] Press Ctrl+C to stop.")
+        print(f"[Rainfludx Dev Server] Serving frontend at http://localhost:{PORT}")
+        print(f"[Rainfludx Dev Server] SPA route rewriting enabled (index.html fallback)")
+        print(f"[Rainfludx Dev Server] Press Ctrl+C to stop.")
         try:
             httpd.serve_forever()
         except KeyboardInterrupt:
-            print("\n[FloodAI Dev Server] Stopped.")
+            print("\n[Rainfludx Dev Server] Stopped.")

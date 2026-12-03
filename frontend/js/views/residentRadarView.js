@@ -544,7 +544,7 @@ function broadcastThreatToEmergencyContact() {
     return;
   }
   const threat = RADAR_THREATS_1000KM[_selectedBlipIndex];
-  toast(`Emergency advisory ready for ${phone}: [FLOODAI RADAR] ${threat.name} (${threat.distKm}km) monitored.`);
+  toast(`Emergency advisory ready for ${phone}: [RAINFLUDX RADAR] ${threat.name} (${threat.distKm}km) monitored.`);
 }
 
 function refreshRadarGpsFix() {

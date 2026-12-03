@@ -44,7 +44,7 @@ global.window = {
 };
 
 global.localStorage = {
-  getItem: (k) => k === 'floodai-theme' ? 'light' : null,
+  getItem: (k) => k === 'rainfludx-theme' ? 'light' : null,
   setItem: () => {}
 };
 

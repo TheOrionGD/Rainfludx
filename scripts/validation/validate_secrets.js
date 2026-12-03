@@ -1,6 +1,6 @@
 /**
  * scripts/validation/validate_secrets.js
- * Automated Security & Secret Leak Validator for FloodAI
+ * Automated Security & Secret Leak Validator for Rainfludx
  * 
  * Verifies:
  * 1. Sensitive files (.env, atlas-credentials.env, FIREBASE.JSON) are NOT tracked by git.
@@ -16,7 +16,7 @@ const { execSync } = require("child_process");
 const ROOT_DIR = path.resolve(__dirname, "..", "..");
 
 console.log("==================================================================");
-console.log("FLOODAI DEVSECOPS & SECRET MANAGEMENT AUDIT");
+console.log("RAINFLUDX DEVSECOPS & SECRET MANAGEMENT AUDIT");
 console.log("==================================================================");
 
 let exitCode = 0;

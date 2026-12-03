@@ -30,7 +30,7 @@ function renderLogin(root) {
         <div class="split-auth-brand">
           <div>
             <div class="brand" onclick="goTo('home')" style="cursor:pointer; font-size:24px; margin-bottom:28px;">
-              <span class="mark" style="width:40px; height:40px;">${iconWave()}</span> FloodAI
+              <span class="mark" style="width:40px; height:40px;">${iconWave()}</span> Rainfludx
             </div>
 
             <span class="story-tag" style="background:rgba(51,199,255,0.12); color:var(--accent-primary); border-color:rgba(51,199,255,0.3);">
@@ -115,7 +115,7 @@ function renderLogin(root) {
           <form onsubmit="handleSaasLoginForm(event)" style="display:flex; flex-direction:column; gap:14px;">
             <div class="field">
               <label>Operator Email Address</label>
-              <input type="email" id="loginEmail" required placeholder="analyst@floodai.org" autocomplete="username">
+              <input type="email" id="loginEmail" required placeholder="analyst@rainfludx.org" autocomplete="username">
             </div>
 
             <div class="field">
@@ -187,7 +187,7 @@ function renderLogin(root) {
           <span style="font-size:28px;">📜</span>
           <div>
             <h3 style="font-family:var(--font-display); font-size:20px; font-weight:700;">
-              FloodAI Platform Legal Terms &amp; Privacy Notice
+              Rainfludx Platform Legal Terms &amp; Privacy Notice
             </h3>
             <div style="font-size:11.5px; color:var(--text-muted); font-family:var(--font-mono);">
               Civil Defense &amp; Machine Learning Inference Compliance
@@ -196,7 +196,7 @@ function renderLogin(root) {
         </div>
 
         <div style="font-size:13px; color:var(--text-secondary); line-height:1.65; max-height:360px; overflow-y:auto; padding-right:8px; border:1px solid rgba(255,255,255,0.06); padding:16px; border-radius:12px; background:rgba(0,0,0,0.2); margin-bottom:20px;">
-          <p><b>1. Machine Learning Hazard Disclaimer:</b> FloodAI prediction engines (XGBoost Gradient Boosting and Random Forest) generate predictive models based on live atmospheric sensor data and Digital Elevation Models. Outputs are probabilistic and intended to supplement official government disaster civil defense guidance.</p>
+          <p><b>1. Machine Learning Hazard Disclaimer:</b> Rainfludx prediction engines (XGBoost Gradient Boosting and Random Forest) generate predictive models based on live atmospheric sensor data and Digital Elevation Models. Outputs are probabilistic and intended to supplement official government disaster civil defense guidance.</p>
           <br>
           <p><b>2. Privacy &amp; Location Isolation:</b> Precise GPS triangulation coordinates are processed locally on the client and never commercialized. Location is used solely to calculate proximity flood danger margins and deliver localized warnings.</p>
           <br>

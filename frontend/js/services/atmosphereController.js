@@ -1,5 +1,5 @@
 /* ===========================================================
-   FloodAI — AtmosphereController
+   Rainfludx — AtmosphereController
    Coordinates LocationService, WeatherService, ClimateStateResolver,
    and ClimateParticleEngine into a unified real-time atmospheric
    intelligence pipeline with intelligent refresh lifecycle.

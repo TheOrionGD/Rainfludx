@@ -1,5 +1,5 @@
 /* ===========================================================
-   FloodAI — Authentication, JWT Session & Access Control Service
+   Rainfludx — Authentication, JWT Session & Access Control Service
    =========================================================== */
 
 let currentAuthTab = 'login';
@@ -56,7 +56,7 @@ function switchAuthTab(tab) {
         <form onsubmit="handleLogin(event)" style="display:flex; flex-direction:column; gap:14px;">
           <div class="field">
             <label>Email Address</label>
-            <input type="email" id="loginEmail" required placeholder="analyst@floodai.org" autocomplete="username">
+            <input type="email" id="loginEmail" required placeholder="analyst@rainfludx.org" autocomplete="username">
           </div>
           <div class="field">
             <label>Password</label>
@@ -169,7 +169,7 @@ function switchAuthTab(tab) {
               ● Registered Role: Resident / Citizen (User Role)
             </div>
             <button type="submit" class="btn btn-primary" style="justify-content:center; margin-top:6px;" id="regSubmitBtn">
-              Create FloodAI Account
+              Create Rainfludx Account
             </button>
           </form>
         </div>
@@ -263,7 +263,7 @@ function promptGoogleAccountFallback(mode, reason) {
       </div>
       <div class="field">
         <label>Google Account Email</label>
-        <input type="email" id="simGoogleEmail" value="alex.rivera@floodai.org" placeholder="e.g. alex.rivera@floodai.org">
+        <input type="email" id="simGoogleEmail" value="alex.rivera@rainfludx.org" placeholder="e.g. alex.rivera@rainfludx.org">
       </div>
 
       <div style="display:flex; gap:8px;">
@@ -354,7 +354,7 @@ function renderGoogleUnregisteredAlert(email, displayName) {
           <span>🚫</span> Access Restricted: No Account Found
         </div>
         <div style="font-size:13px; line-height:1.6; color:var(--text-1);">
-          No registered FloodAI account exists for Google email <b style="color:var(--text-0);">${escapeHtml(email)}</b>.
+          No registered Rainfludx account exists for Google email <b style="color:var(--text-0);">${escapeHtml(email)}</b>.
           <div style="margin-top:6px; color:var(--amber); font-weight:600;">
             ⚠️ You need to first create an account.
           </div>
@@ -551,8 +551,8 @@ async function handleRegister(e) {
 function completeAuthSuccess(res, welcomeMsg) {
   state.token = res.token;
   state.user = res.user;
-  localStorage.setItem('floodai-token', res.token);
-  localStorage.setItem('floodai-user', JSON.stringify(res.user));
+  localStorage.setItem('rainfludx-token', res.token);
+  localStorage.setItem('rainfludx-user', JSON.stringify(res.user));
   toast(welcomeMsg || `Welcome, ${res.user.displayName}!`);
   closeAuthModal();
   renderAuthHeaderWidget();
@@ -585,8 +585,8 @@ async function logout(silent = false) {
   state.user = null;
   state.latestPrediction = null;
   state.latestThreatIntel = null;
-  localStorage.removeItem('floodai-token');
-  localStorage.removeItem('floodai-user');
+  localStorage.removeItem('rainfludx-token');
+  localStorage.removeItem('rainfludx-user');
   if (!silent) toast('Signed out successfully.');
   renderAuthHeaderWidget();
   // Refresh shell so accessible screens immediately reset to guest public screens
@@ -692,7 +692,7 @@ async function verifyOtp() {
     const res = await api('/auth/verify-phone-otp', 'POST', { code });
     toast('✅ Phone number verified successfully!');
     state.user.phoneVerified = true;
-    localStorage.setItem('floodai-user', JSON.stringify(state.user));
+    localStorage.setItem('rainfludx-user', JSON.stringify(state.user));
     openPrefModal();
   } catch (e) {
     toast(`Verification error: ${e.message}`);
@@ -711,7 +711,7 @@ async function savePreferences() {
   try {
     const res = await api('/auth/preferences', 'PUT', { alertRadiusKm, severityThreshold, channels });
     state.user.preferences = res.preferences;
-    localStorage.setItem('floodai-user', JSON.stringify(state.user));
+    localStorage.setItem('rainfludx-user', JSON.stringify(state.user));
     toast('Preferences saved successfully!');
     closePrefModal();
   } catch (e) {
@@ -802,7 +802,7 @@ function renderAccessRestricted(root, check) {
               Sign In to Continue &rarr;
             </button>
             <button class="glass-btn" onclick="openAuthModal('register', '${state.page}')">
-              Create FloodAI Account
+              Create Rainfludx Account
             </button>
           ` : `
             <button class="glass-btn" onclick="goTo('home')">

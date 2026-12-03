@@ -1,6 +1,6 @@
 """
 ml_model/config.py
-Centralized, validated configuration loader for FloodAI ML Microservice.
+Centralized, validated configuration loader for Rainfludx ML Microservice.
 Loads environment variables safely without hardcoded secret fallbacks.
 """
 

@@ -1,11 +1,11 @@
-# Contributing to FloodAI
+# Contributing to Rainfludx
 
-Thank you for your interest in contributing to the **FloodAI** Disaster Threat Intelligence platform! We welcome contributions from software engineers, data scientists, UX designers, and civil defense specialists.
+Thank you for your interest in contributing to the **Rainfludx** Disaster Threat Intelligence platform! We welcome contributions from software engineers, data scientists, UX designers, and civil defense specialists.
 
 ---
 
 ## Code of Conduct
-This project and everyone participating in it is governed by the [FloodAI Code of Conduct](CODE_OF_CONDUCT.md). By participating, you are expected to uphold this code.
+This project and everyone participating in it is governed by the [Rainfludx Code of Conduct](CODE_OF_CONDUCT.md). By participating, you are expected to uphold this code.
 
 ---
 

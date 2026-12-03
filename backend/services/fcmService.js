@@ -9,7 +9,7 @@ const User = require("../models/User");
 
 class FcmService {
   constructor() {
-    this.projectId = process.env.FIREBASE_PROJECT_ID || "floodai-24a0f";
+    this.projectId = process.env.FIREBASE_PROJECT_ID || "rainfludx-24a0f";
     this.serverKey = process.env.FIREBASE_SERVER_KEY || null;
     this.serviceAccount = null;
     this.sseClients = new Set();

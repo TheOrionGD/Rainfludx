@@ -1,5 +1,5 @@
 /**
- * FLOODAI — Live Weather & Atmospheric Telemetry View
+ * RAINFLUDX — Live Weather & Atmospheric Telemetry View
  * Open-Meteo satellite feed integration and OpenWeather observations across all monitored disaster districts.
  */
 

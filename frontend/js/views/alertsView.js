@@ -258,7 +258,7 @@ async function toggleAcousticSiren() {
   const ok = await AlertSound.play('red', { force: true, maxMs: 30000 });
   if (ok) {
     if (typeof vibrate === 'function') vibrate([400, 200, 400, 200, 400]);
-    if (typeof pushNotify === 'function') pushNotify('FloodAI Emergency Siren Active', 'Civil defense broadcast sent to emergency dispatch.');
+    if (typeof pushNotify === 'function') pushNotify('Rainfludx Emergency Siren Active', 'Civil defense broadcast sent to emergency dispatch.');
     if (typeof toast === 'function') toast('🚨 SOS Siren Activated — Continuous Civil Defense Alarm Sounding!');
     syncSirenUI('red');
   }

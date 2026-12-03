@@ -1,5 +1,5 @@
 /* ===========================================================
-   FloodAI — Firebase Web Push & Multi-Channel Notification Service
+   Rainfludx — Firebase Web Push & Multi-Channel Notification Service
    =========================================================== */
 
 let firebaseApp = null;
@@ -61,7 +61,7 @@ async function initFirebase() {
  * Unified incoming notification processor (FCM Foreground + SSE Stream)
  */
 function handleIncomingNotificationPayload(payload) {
-  const title = payload.notification?.title || payload.data?.title || payload.title || '🚨 FloodAI Emergency Alert';
+  const title = payload.notification?.title || payload.data?.title || payload.title || '🚨 Rainfludx Emergency Alert';
   const body = payload.notification?.body || payload.data?.body || payload.body || 'Elevated flood risk detected in your monitored zone.';
   const severity = payload.data?.severity || payload.severity || 'High';
   const isSimulation = Boolean(payload.isSimulation || payload.data?.isSimulation === 'true' || payload.data?.isSimulation === true);
@@ -84,7 +84,7 @@ function handleIncomingNotificationPayload(payload) {
   displayNativeBrowserNotification(title, {
     body,
     icon: '/vendor/icons/icon-192.png',
-    tag: `floodai-alert-${Date.now()}`,
+    tag: `rainfludx-alert-${Date.now()}`,
     data: payload.data || payload
   });
 
@@ -189,7 +189,7 @@ function displayNativeBrowserNotification(title, options = {}) {
     icon: '/vendor/icons/icon-192.png',
     badge: '/vendor/icons/badge-72.png',
     vibrate: [300, 100, 300, 100, 400],
-    tag: 'floodai-alert',
+    tag: 'rainfludx-alert',
     renotify: true,
     requireInteraction: true,
     ...options
@@ -288,7 +288,7 @@ async function autoSyncServiceWorkerAndToken() {
       }
 
       state.fcmToken = token;
-      try { localStorage.setItem('floodai-fcm-token', token); } catch (_) {}
+      try { localStorage.setItem('rainfludx-fcm-token', token); } catch (_) {}
       api('/notifications/register-token', 'POST', { token, userAgent: navigator.userAgent }).catch(() => {});
     }
   } catch (err) {
@@ -370,7 +370,7 @@ async function enableWebPushNotifications() {
 
     state.fcmToken = token;
     try {
-      localStorage.setItem('floodai-fcm-token', token);
+      localStorage.setItem('rainfludx-fcm-token', token);
     } catch (_) {}
     console.log('[FCM] Web Push registration token established:', token);
 
@@ -386,9 +386,9 @@ async function enableWebPushNotifications() {
     }
 
     // Display immediate test confirmation alert on desktop
-    displayNativeBrowserNotification('🚨 FloodAI Web Push Active', {
+    displayNativeBrowserNotification('🚨 Rainfludx Web Push Active', {
       body: 'Civil defense emergency alerts and real-time hazard warnings are now enabled for this browser.',
-      tag: 'floodai-welcome'
+      tag: 'rainfludx-welcome'
     });
 
   } catch (err) {
@@ -421,16 +421,16 @@ async function triggerTestPush() {
     // 2. Dispatch through backend API
     api('/notifications/test-push', 'POST', {
       token: state.fcmToken,
-      title: '🚨 FloodAI Emergency Verification',
+      title: '🚨 Rainfludx Emergency Verification',
       body: 'Web Push alerts are active and synchronized with your browser!',
     }, false).catch(err => {
       console.warn('[FCM:BackendPush] Notice:', err.message);
     });
 
     // 3. Immediately trigger native browser notification pop-up via Service Worker
-    displayNativeBrowserNotification('🚨 FloodAI Emergency Verification', {
+    displayNativeBrowserNotification('🚨 Rainfludx Emergency Verification', {
       body: 'Web Push alerts are active and synchronized with your browser!',
-      tag: 'floodai-test-verification'
+      tag: 'rainfludx-test-verification'
     });
 
     toast('🚀 Test push notification sent to your browser!');

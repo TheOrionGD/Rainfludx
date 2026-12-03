@@ -1,6 +1,6 @@
 ---
 name: Feature Request
-about: Suggest an idea or operational feature for the FloodAI platform
+about: Suggest an idea or operational feature for the Rainfludx platform
 title: '[FEAT] '
 labels: 'enhancement'
 assignees: ''

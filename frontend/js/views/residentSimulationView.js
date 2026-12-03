@@ -20,8 +20,8 @@ let _simHistory = [];
 let _simUnsubscribeLocation = null;
 
 let _simDiscoveredZones = [];
-let _simTargetZoneId = sessionStorage.getItem('floodai_sim_target_zone_id') || null;
-let _simTargetZoneName = sessionStorage.getItem('floodai_sim_target_zone_name') || null;
+let _simTargetZoneId = sessionStorage.getItem('rainfludx_sim_target_zone_id') || null;
+let _simTargetZoneName = sessionStorage.getItem('rainfludx_sim_target_zone_name') || null;
 
 const SIM_SCENARIOS = {
   coastal_surge: {
@@ -57,7 +57,7 @@ const SIM_SCENARIOS = {
       'Move essential medicines, drinking water, and valuables to upper storeys.',
       'Stay indoors; avoid storm culverts, open drains, and subterranean basements.',
       'Disconnect ground-level electrical appliances.',
-      'Monitor live FloodAI radar and siren audio broadcasts.'
+      'Monitor live Rainfludx radar and siren audio broadcasts.'
     ]
   },
   water_level_rise: {
@@ -227,7 +227,7 @@ async function renderResidentSimulation(root) {
           <div style="font-size:32px; margin-bottom:8px;">🔒</div>
           <h3 style="font-size:16px; font-weight:700; margin:0 0 6px;">Authentication Required for Test Dispatches</h3>
           <p style="font-size:13px; color:var(--text-1); max-width:500px; margin:0 auto 16px;">
-            To test real email, SMS, and push notification deliveries, you must be logged into your verified FloodAI resident account so contact details can be safely pulled from the database.
+            To test real email, SMS, and push notification deliveries, you must be logged into your verified Rainfludx resident account so contact details can be safely pulled from the database.
           </p>
           <button class="glass-btn btn-primary" onclick="goTo('auth')" style="margin:0 auto; padding:8px 20px;">
             Log In to Resident Account
@@ -711,8 +711,8 @@ window.onSelectSimTargetZone = function(zoneId) {
   const match = _simDiscoveredZones.find(z => z.zoneId === zoneId);
   if (match) {
     _simTargetZoneName = match.name;
-    sessionStorage.setItem('floodai_sim_target_zone_id', zoneId);
-    sessionStorage.setItem('floodai_sim_target_zone_name', match.name);
+    sessionStorage.setItem('rainfludx_sim_target_zone_id', zoneId);
+    sessionStorage.setItem('rainfludx_sim_target_zone_name', match.name);
   }
   updateSimAlertPreview(false);
 };
@@ -971,7 +971,7 @@ async function triggerFloodSimulation() {
             new Notification(data.alertTitle, {
               body: data.alertBody,
               icon: '/favicon.ico',
-              tag: 'floodai-sim-alert'
+              tag: 'rainfludx-sim-alert'
             });
           } catch (_) {}
         }

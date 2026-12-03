@@ -1,5 +1,5 @@
 /* ===========================================================
-   FloodAI — UI Utilities, Skeletons, Sinks & Visual Assets
+   Rainfludx — UI Utilities, Skeletons, Sinks & Visual Assets
    =========================================================== */
 
 function toast(msg) {
@@ -385,7 +385,7 @@ function setAppAccent(accentId) {
   if (!accentId) return;
   state.accent = accentId;
   try {
-    localStorage.setItem('floodai-accent', accentId);
+    localStorage.setItem('rainfludx-accent', accentId);
   } catch (_) {}
 
   // Apply to document root immediately
@@ -439,7 +439,7 @@ function setProfileAccent(accentId) {
 function setProfileTheme(mode) {
   state.theme = mode;
   try {
-    localStorage.setItem('floodai-theme', mode);
+    localStorage.setItem('rainfludx-theme', mode);
   } catch (_) {}
   document.documentElement.classList.toggle('light', mode === 'light');
   if (typeof toast === 'function') {
@@ -457,7 +457,7 @@ function setAppLanguage(langCode) {
   if (!langCode) return;
   state.language = langCode;
   try {
-    localStorage.setItem('floodai-lang', langCode);
+    localStorage.setItem('rainfludx-lang', langCode);
   } catch (_) {}
 
   document.documentElement.setAttribute('lang', langCode);

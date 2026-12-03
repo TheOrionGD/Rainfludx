@@ -1,6 +1,6 @@
 ---
 name: Bug Report
-about: Create a report to help us improve the FloodAI platform
+about: Create a report to help us improve the Rainfludx platform
 title: '[BUG] '
 labels: 'bug'
 assignees: ''

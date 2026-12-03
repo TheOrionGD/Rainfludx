@@ -30,14 +30,14 @@ function renderTerms(root) {
           <section>
             <h3 style="color:var(--text-primary); font-size:17px; margin-bottom:8px;">1. Operational Nature of Threat Intelligence</h3>
             <p>
-              FloodAI is an artificial intelligence-driven disaster threat intelligence, hydrologic simulation, and early warning platform. The system generates predictive risk indices based on mathematical models (including XGBoost and Random Forest ensembles), atmospheric sensor telemetry, and Digital Elevation Models. While FloodAI strives for maximum scientific accuracy, machine learning outputs represent probabilistic hazard assessments and must be evaluated alongside official directives issued by government civil defense authorities, national disaster response forces, and state meteorological departments.
+              Rainfludx is an artificial intelligence-driven disaster threat intelligence, hydrologic simulation, and early warning platform. The system generates predictive risk indices based on mathematical models (including XGBoost and Random Forest ensembles), atmospheric sensor telemetry, and Digital Elevation Models. While Rainfludx strives for maximum scientific accuracy, machine learning outputs represent probabilistic hazard assessments and must be evaluated alongside official directives issued by government civil defense authorities, national disaster response forces, and state meteorological departments.
             </p>
           </section>
 
           <section>
             <h3 style="color:var(--text-primary); font-size:17px; margin-bottom:8px;">2. Authorized User Roles &amp; Operational Clearance</h3>
             <p>
-              Access to FloodAI is governed by Role-Based Access Control (RBAC). Users registered under the <b>Resident</b> role receive localized proximity alerts, flood-risk assessments, and preparedness guidance. Users with <b>Analyst</b> clearance are authorized to perform dual-model parameter simulations, examine SHAP explainability matrices, and evaluate tactical threat models. Users with <b>Administrator</b> clearance possess platform-wide supervisory authority including user management, alert broadcasts, and operational configuration. Users agree never to attempt unauthorized role elevation or tamper with cryptographic authentication tokens.
+              Access to Rainfludx is governed by Role-Based Access Control (RBAC). Users registered under the <b>Resident</b> role receive localized proximity alerts, flood-risk assessments, and preparedness guidance. Users with <b>Analyst</b> clearance are authorized to perform dual-model parameter simulations, examine SHAP explainability matrices, and evaluate tactical threat models. Users with <b>Administrator</b> clearance possess platform-wide supervisory authority including user management, alert broadcasts, and operational configuration. Users agree never to attempt unauthorized role elevation or tamper with cryptographic authentication tokens.
             </p>
           </section>
 
@@ -51,7 +51,7 @@ function renderTerms(root) {
           <section>
             <h3 style="color:var(--text-primary); font-size:17px; margin-bottom:8px;">4. Limitation of Liability</h3>
             <p>
-              Under no circumstances shall the FloodAI maintainers, data providers, or disaster intelligence partners be liable for indirect, incidental, or consequential damages resulting from telecommunication delays, power interruptions, extreme environmental sensor failure, or decisions made on the basis of model inference.
+              Under no circumstances shall the Rainfludx maintainers, data providers, or disaster intelligence partners be liable for indirect, incidental, or consequential damages resulting from telecommunication delays, power interruptions, extreme environmental sensor failure, or decisions made on the basis of model inference.
             </p>
           </section>
 
@@ -102,7 +102,7 @@ function renderPrivacy(root) {
           <section>
             <h3 style="color:var(--text-primary); font-size:17px; margin-bottom:8px;">1. Information We Process</h3>
             <p>
-              FloodAI processes only the minimum data required to deliver reliable flood hazard warnings and model inference:
+              Rainfludx processes only the minimum data required to deliver reliable flood hazard warnings and model inference:
             </p>
             <ul style="margin-left:20px; margin-top:8px; display:flex; flex-direction:column; gap:6px;">
               <li><b>Identity Data:</b> Display name, email address, and optional phone number (for verified SMS alerts).</li>

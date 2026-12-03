@@ -1,4 +1,4 @@
-# FloodAI Codebase Architecture & Technical Audit
+# Rainfludx Codebase Architecture & Technical Audit
 
 **Date of Audit:** October 27, 2026  
 **Auditor:** Senior Full-Stack Software Architect & Systems Engineer  
@@ -9,7 +9,7 @@
 
 ## 1. Executive Summary
 
-This document establishes the verified baseline technical audit of the **FloodAI** disaster intelligence platform. The application comprises a single-page client interface, a Node.js/Express production REST API, a Python/Flask machine learning microservice (XGBoost + Random Forest + SHAP + Groq LLM), and MongoDB Atlas persistence.
+This document establishes the verified baseline technical audit of the **Rainfludx** disaster intelligence platform. The application comprises a single-page client interface, a Node.js/Express production REST API, a Python/Flask machine learning microservice (XGBoost + Random Forest + SHAP + Groq LLM), and MongoDB Atlas persistence.
 
 The baseline audit was conducted by inspecting actual file contents, analyzing active service dependencies, inspecting runtime ports, running test suites, and identifying architecture and security gaps.
 
@@ -48,7 +48,7 @@ The frontend is structured as a high-performance Single Page Application (SPA) w
 - Colors: Deep navy background (`--bg-0: #060B18`), translucent panels (`--panel: rgba(255,255,255,0.045)`), cyber cyan (`--cyber: #33C7FF`), ocean aqua (`--ocean: #1FE0A8`), semantic risk levels (`--red: #FF4D6A`, `--amber: #FFB84D`).
 - Identified Gaps:
   - Tokens were split across multiple inline style rules in `index.html`. Needs centralization into a dedicated tokens style sheet with complete Liquid Glass specifications.
-  - Background previously relied on synthetic CSS gradients. A verified high-resolution Liquid Glass bathymetric background asset has been generated and stored at `frontend/assets/backgrounds/floodai-liquid-glass.jpg`.
+  - Background previously relied on synthetic CSS gradients. A verified high-resolution Liquid Glass bathymetric background asset has been generated and stored at `frontend/assets/backgrounds/rainfludx-liquid-glass.jpg`.
 
 ---
 
@@ -108,7 +108,7 @@ The frontend is structured as a high-performance Single Page Application (SPA) w
 ## 8. Summary of Implementation Priorities
 
 1. Fix `server.js` server listener guard (`require.main === module`) and port handling.
-2. Centralize Liquid Glass tokens and integrate the newly generated `floodai-liquid-glass.jpg` asset.
+2. Centralize Liquid Glass tokens and integrate the newly generated `rainfludx-liquid-glass.jpg` asset.
 3. Secure page-level navigation and backend routes with role-based authorization.
 4. Implement reliable geolocation service with real fallback and manual district picker.
 5. Harden emergency SOS workflows with debouncing, server confirmation, and audit logs.

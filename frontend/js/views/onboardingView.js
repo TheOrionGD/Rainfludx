@@ -6,7 +6,7 @@
  *  - 5-second automatic progression per screen (35s sequence)
  *  - Full touch & pointer gesture support (swiping left / right)
  *  - Visibility API support (pauses when browser tab is hidden)
- *  - Interactive dots, prev/next buttons, skip, and "Explore FloodAI" CTA
+ *  - Interactive dots, prev/next buttons, skip, and "Explore Rainfludx" CTA
  *  - Cleans up active timers when unmounted
  */
 
@@ -21,9 +21,9 @@ let _touchEndX = 0;
 const ONBOARDING_SLIDES = [
   {
     step: 1,
-    tag: 'WELCOME TO FLOODAI',
+    tag: 'WELCOME TO RAINFLUDX',
     title: 'Disaster Threat Intelligence at Planetary Scale',
-    desc: 'FloodAI bridges artificial intelligence, continuous atmospheric telemetry, and cadastral topographic modeling to predict inundation risks before floodwaters rise.',
+    desc: 'Rainfludx bridges artificial intelligence, continuous atmospheric telemetry, and cadastral topographic modeling to predict inundation risks before floodwaters rise.',
     icon: '🌊',
     visualTitle: 'Autonomous Threat Sentinel',
     visualMetric: '10,000 Verified Ground-Truth Records',
@@ -190,7 +190,7 @@ function _renderCurrentOnboardingSlide(root) {
 
           ${isFinalSlide ? `
             <button class="glass-btn btn-primary" onclick="completeOnboarding()" style="gap:8px; padding:10px 24px; box-shadow:0 0 20px var(--accent-glow);">
-              <span>Explore FloodAI</span> →
+              <span>Explore Rainfludx</span> →
             </button>
           ` : `
             <button class="glass-btn btn-secondary" onclick="nextOnboardingSlide()" style="gap:6px;">
@@ -269,8 +269,8 @@ function skipOnboarding() {
 function completeOnboarding() {
   clearOnboardingTimers();
   state.onboardingCompleted = true;
-  localStorage.setItem('floodai-onboarding-completed', 'true');
-  toast('Welcome to FloodAI Platform');
+  localStorage.setItem('rainfludx-onboarding-completed', 'true');
+  toast('Welcome to Rainfludx Platform');
   goTo('landing');
 }
 

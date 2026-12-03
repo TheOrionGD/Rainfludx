@@ -204,7 +204,7 @@ def compute_shap_local(row_dict):
 def health():
     return jsonify({
         "status": "healthy",
-        "service": "FloodAI ML Microservice",
+        "service": "Rainfludx ML Microservice",
         "port": 8000,
         "models": {
             "random_forest": {"loaded": rf_loaded, "trees": 300},
@@ -329,7 +329,7 @@ def generate_threat_intel():
     cyclone = bool(data.get("cyclone", 0))
     top_factors = data.get("top_factors", ["rainfall_mm", "soil_moisture_pct"])
 
-    prompt = f"""You are the Lead Disaster Risk Analyst for FloodAI Threat Intelligence.
+    prompt = f"""You are the Lead Disaster Risk Analyst for Rainfludx Threat Intelligence.
 Analyze the following meteorological readings for {district}, {state_name}:
 - Modeled Flood Probability: {prob_pct}% ({risk_level} Risk)
 - Current/Forecast Rainfall: {rainfall} mm
@@ -362,7 +362,7 @@ Return ONLY the raw JSON object, without markdown blocks or explanation."""
                 headers={
                     "Authorization": f"Bearer {GROQ_API_KEY}",
                     "Content-Type": "application/json",
-                    "User-Agent": "FloodAI/1.0"
+                    "User-Agent": "Rainfludx/1.0"
                 }
             )
             with urllib.request.urlopen(req, timeout=12) as response:
@@ -394,11 +394,11 @@ Return ONLY the raw JSON object, without markdown blocks or explanation."""
             "Follow municipal disaster management updates."
         ],
         "infrastructure_guidance": "Deploy mobile pumping units to primary bottlenecks and inspect sluice gates.",
-        "source_ai_model": "FloodAI Local Rule-Based Fallback"
+        "source_ai_model": "Rainfludx Local Rule-Based Fallback"
     })
 
 
 if __name__ == "__main__":
     port = int(os.environ.get("PORT", 8000))
-    print(f"[INFO] FloodAI ML Service starting on port {port}...")
+    print(f"[INFO] Rainfludx ML Service starting on port {port}...")
     app.run(host="0.0.0.0", port=port, debug=False)

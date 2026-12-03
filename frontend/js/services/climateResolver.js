@@ -1,5 +1,5 @@
 /* ===========================================================
-   FloodAI — ClimateStateResolver
+   Rainfludx — ClimateStateResolver
    Maps raw OpenWeather API telemetry to a normalized, strongly-typed
    climate state with strict precedence rules, solar phase determination,
    and precipitation normalization.

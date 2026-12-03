@@ -1,6 +1,6 @@
-# FloodAI Master Implementation Plan
+# Rainfludx Master Implementation Plan
 
-**Project:** FloodAI — Disaster Management & Flood Intelligence Platform  
+**Project:** Rainfludx — Disaster Management & Flood Intelligence Platform  
 **Architecture:** Modernized Vanilla JS SPA + Node.js/Express REST API + Python/Flask ML Microservice (XGBoost, Random Forest, SHAP, Groq LLM) + MongoDB Atlas  
 **Target Deployment:** Render Cloud Platform  
 **Execution Order:** Audit → Inventory → Architecture → Implementation → Integration → Testing → Deployment Preparation → Final Verification
@@ -32,9 +32,9 @@
 
 ---
 
-### Phase 3: FloodAI Liquid Glass Design System
+### Phase 3: Rainfludx Liquid Glass Design System
 - [x] Generate verified high-resolution Liquid Glass background asset:
-  - Asset: `frontend/assets/backgrounds/floodai-liquid-glass.jpg` (bathymetric depth contours, deep ocean blues, cyan refractions, expansive dark center negative space).
+  - Asset: `frontend/assets/backgrounds/rainfludx-liquid-glass.jpg` (bathymetric depth contours, deep ocean blues, cyan refractions, expansive dark center negative space).
 - [ ] Implement centralized CSS design tokens in `frontend/styles/tokens.css` (and embedded in `index.html` for zero-build static compatibility):
   - Theme variables for surfaces, borders, text contrast, semantic risk colors (`--risk-low`, `--risk-moderate`, `--risk-high`, `--risk-critical`), blur scales, shadows, focus rings.
 - [ ] Implement reusable Liquid Glass primitives:

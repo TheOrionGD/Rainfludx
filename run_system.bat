@@ -1,12 +1,12 @@
 @echo off
 setlocal enabledelayedexpansion
-title FloodAI System Launcher
+title Rainfludx System Launcher
 cd /d "%~dp0"
 
 :MENU
 cls
 echo =====================================================================
-echo          FloodAI - AI Flood Prediction and Alert System
+echo          Rainfludx - AI Flood Prediction and Alert System
 echo                        Local Full-Stack Launcher
 echo =====================================================================
 echo.
@@ -108,15 +108,15 @@ echo [5/5] Launching all system services...
 
 :: Launch ML Microservice (Port 8000)
 echo    -- Starting Python ML Microservice on port 8000...
-start "FloodAI - ML Microservice [8000]" cmd /k "title FloodAI - ML Microservice [8000] && cd /d ""%~dp0ml_model"" && python predict_api.py"
+start "Rainfludx - ML Microservice [8000]" cmd /k "title Rainfludx - ML Microservice [8000] && cd /d ""%~dp0ml_model"" && python predict_api.py"
 
 :: Launch Node.js API (Port 5000)
 echo    -- Starting Node.js Express API on port 5000...
-start "FloodAI - Backend API [5000]" cmd /k "title FloodAI - Backend API [5000] && cd /d ""%~dp0backend"" && npm start"
+start "Rainfludx - Backend API [5000]" cmd /k "title Rainfludx - Backend API [5000] && cd /d ""%~dp0backend"" && npm start"
 
 :: Launch Frontend Web Server (Port 3000)
 echo    -- Starting Frontend HTTP Server on port 3000...
-start "FloodAI - Frontend Server [3000]" cmd /k "title FloodAI - Frontend Server [3000] && cd /d ""%~dp0frontend"" && python -m http.server 3000"
+start "Rainfludx - Frontend Server [3000]" cmd /k "title Rainfludx - Frontend Server [3000] && cd /d ""%~dp0frontend"" && python -m http.server 3000"
 
 echo.
 echo =====================================================================
@@ -131,7 +131,7 @@ start http://localhost:3000
 :CONTROL_PANEL
 cls
 echo =====================================================================
-echo          FloodAI - AI Flood Prediction and Alert System
+echo          Rainfludx - AI Flood Prediction and Alert System
 echo                        Active System Monitor
 echo =====================================================================
 echo.
@@ -163,9 +163,9 @@ if /i "%USER_CHOICE%"=="R" (
 )
 if /i "%USER_CHOICE%"=="S" (
     echo.
-    echo Stopping all FloodAI services...
+    echo Stopping all Rainfludx services...
     call :STOP_PORTS
-    echo [OK] All FloodAI services stopped.
+    echo [OK] All Rainfludx services stopped.
     ping 127.0.0.1 -n 2 >nul
     exit /b 0
 )

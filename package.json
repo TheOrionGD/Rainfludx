@@ -1,8 +1,8 @@
 {
-  "name": "flood-ai-project",
+  "name": "rainfludx",
   "version": "1.0.0",
   "private": true,
-  "description": "FloodAI — AI-driven Flood Prediction, Real-Time Alerting, and Emergency Intelligence Platform",
+  "description": "Rainfludx — AI-driven Flood Prediction, Real-Time Alerting, and Emergency Intelligence Platform",
   "scripts": {
     "lint": "node scripts/lint_check.js",
     "test": "node tests/test_climate_engine.js && node tests/test_climate_backgrounds.js && node tests/test_light_theme_particles.js && node tests/test_responsive_role_nav.js",

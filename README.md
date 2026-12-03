@@ -1,4 +1,4 @@
-# FloodAI — AI Flood Prediction & Planetary Threat Intelligence Platform
+# Rainfludx — AI Flood Prediction & Planetary Threat Intelligence Platform
 
 [![Continuous Integration](https://img.shields.io/badge/CI-Passing-00FF88?style=flat-square&logo=githubactions)](.github/workflows/ci.yml)
 [![Security & Secret Audit](https://img.shields.io/badge/Security-100%25_Clean_Audit-00E5FF?style=flat-square&logo=shield)](scripts/validation/validate_secrets.js)
@@ -7,7 +7,7 @@
 [![Dataset Verification](https://img.shields.io/badge/Dataset-10%2C000_Ground_Truth_Records-FF5376?style=flat-square)](dataset/README.md)
 [![License](https://img.shields.io/badge/License-Apache_2.0-blue?style=flat-square)](LICENSE)
 
-**FloodAI** is an enterprise-grade disaster management, hydrological prediction, and early warning intelligence platform. It fuses dual machine learning classifiers (**XGBoost** + **Random Forest**), real-time **SHAP TreeExplainer** attribution, OpenWeather live telemetry, a **Liquid Glass** aesthetic with 12 cinematic environmental backgrounds, pure Web Audio acoustic civil defense sirens, and strict multi-persona Role-Based Access Control (RBAC).
+**Rainfludx** is an enterprise-grade disaster management, hydrological prediction, and early warning intelligence platform. It fuses dual machine learning classifiers (**XGBoost** + **Random Forest**), real-time **SHAP TreeExplainer** attribution, OpenWeather live telemetry, a **Liquid Glass** aesthetic with 12 cinematic environmental backgrounds, pure Web Audio acoustic civil defense sirens, and strict multi-persona Role-Based Access Control (RBAC).
 
 ---
 
@@ -105,7 +105,7 @@ graph TD
 
 ## 🔒 DevSecOps & Strict Secret Management
 
-FloodAI enforces a **Zero-Secret Commit Policy**:
+Rainfludx enforces a **Zero-Secret Commit Policy**:
 1. **No Tracked Credentials**: `.env`, `atlas-credentials.env`, `FIREBASE.JSON`, and private keys are strictly gitignored and verified by automated audit scripts.
 2. **Centralized Fail-Fast Config Loaders**:
    - `backend/config/env.js`: Validates all environment variables at boot and fails fast in production without printing secret values.
@@ -122,8 +122,8 @@ To run the full stack locally (Frontend on `:3000`, Backend API on `:5000`, Pyth
 
 #### 1. Clone & Configure Environment
 ```bash
-git clone https://github.com/TheOrionGD/FLOOD-AI-PRABU.git
-cd FLOOD-AI-PRABU
+git clone https://github.com/TheOrionGD/Rainfludx.git
+cd Rainfludx
 
 # Copy environment templates
 cp .env.example .env
@@ -162,7 +162,7 @@ python -m http.server 3000 # Visit http://localhost:3000
 ### Option B: Client-Side Viewing (GitHub Pages)
 For viewing the client-side user interface without local server installation, the frontend is deployed as a static client preview via GitHub Pages:
 
-👉 **[Launch FloodAI Client View (GitHub Pages)](https://theoriongd.github.io/FLOOD-AI-PRABU/)**
+👉 **[Launch Rainfludx Client View (GitHub Pages)](https://theoriongd.github.io/Rainfludx/)**
 
 > **Note**: GitHub Pages serves the client-side SPA for viewing and interface exploration. Real-time inference and backend telemetry operate when connecting to the local server at `http://localhost:5000`.
 

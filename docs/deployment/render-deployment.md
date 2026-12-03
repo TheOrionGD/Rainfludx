@@ -1,14 +1,14 @@
-# FloodAI — Production Deployment Guide for Render
+# Rainfludx — Production Deployment Guide for Render
 
 ## 1. System Architecture Overview
 
-FloodAI deploys on **Render** as a 3-tier distributed microservice architecture:
+Rainfludx deploys on **Render** as a 3-tier distributed microservice architecture:
 
 ```mermaid
 graph TD
-    Client["Client Browser (PWA / Web)<br/>Static Site: floodai-frontend"] -->|HTTPS / REST / SSE| NodeBackend["Node.js Express API Gateway<br/>Web Service: floodai-backend (Port 5000)"]
+    Client["Client Browser (PWA / Web)<br/>Static Site: rainfludx-frontend"] -->|HTTPS / REST / SSE| NodeBackend["Node.js Express API Gateway<br/>Web Service: rainfludx-backend (Port 5000)"]
     NodeBackend -->|Mongoose TLS| Atlas[("MongoDB Atlas Cluster<br/>Replica Set: auth, alerts, notifications")]
-    NodeBackend -->|Private HTTP + Service Key| MLService["Python ML Microservice<br/>Web Service: floodai-ai (Port 8000)"]
+    NodeBackend -->|Private HTTP + Service Key| MLService["Python ML Microservice<br/>Web Service: rainfludx-ai (Port 8000)"]
     NodeBackend -->|HTTPS API| Brevo["Brevo SMTP / Transactional Email"]
     NodeBackend -->|HTTPS API| Twilio["Twilio / Brevo SMS Gateway"]
     NodeBackend -->|HTTPS / HTTP v1| FCM["Firebase Cloud Messaging (FCM)"]
@@ -22,15 +22,15 @@ graph TD
 
 | Service Name | Render Type | Runtime | Directory | Start Command | Health Check |
 |---|---|---|---|---|---|
-| `floodai-ai` | Web Service | Python 3.10 | `ml_model` | `gunicorn predict_api:app --bind 0.0.0.0:$PORT --workers 2 --timeout 120` | `/health` |
-| `floodai-backend` | Web Service | Node 18+ | `backend` | `npm start` | `/api/health` |
-| `floodai-frontend` | Static Site | HTML/CSS/JS | `frontend` | Static Publish (`.`) | `/` |
+| `rainfludx-ai` | Web Service | Python 3.10 | `ml_model` | `gunicorn predict_api:app --bind 0.0.0.0:$PORT --workers 2 --timeout 120` | `/health` |
+| `rainfludx-backend` | Web Service | Node 18+ | `backend` | `npm start` | `/api/health` |
+| `rainfludx-frontend` | Static Site | HTML/CSS/JS | `frontend` | Static Publish (`.`) | `/` |
 
 ---
 
 ## 3. Environment Variables Catalog
 
-### 3.1 `floodai-ai` (Python Microservice)
+### 3.1 `rainfludx-ai` (Python Microservice)
 
 | Variable | Type | Description | Production Example |
 |---|---|---|---|
@@ -40,7 +40,7 @@ graph TD
 | `STRICT_INTERNAL_AUTH` | Boolean | Enforce internal key verification | `true` |
 | `GROQ_API_KEY2` | Secret | Groq Cloud API key for threat synthesis | `gsk_...` |
 
-### 3.2 `floodai-backend` (Node.js Gateway)
+### 3.2 `rainfludx-backend` (Node.js Gateway)
 
 | Variable | Type | Description | Production Example |
 |---|---|---|---|
@@ -48,12 +48,12 @@ graph TD
 | `PORT` | Plaintext | Port assigned by Render | `5000` |
 | `MONGODB_URI` | Secret | MongoDB Atlas connection string | `mongodb+srv://<username>:<password>@cluster0.example.mongodb.net/flood_prediction` |
 | `JWT_SECRET` | Generated Secret | Secret key for JWT signing | Auto-generated 64-byte hex |
-| `ML_API_URL` | Cross-Service | Hostname of ML service | `http://floodai-ai:8000` (Render Private Network) |
-| `INTERNAL_SERVICE_SECRET` | Cross-Service | Synced with `floodai-ai` key | Synced via Render Blueprint |
-| `CORS_ORIGIN` | Cross-Service | Allowed frontend origin | `https://floodai-frontend.onrender.com` |
+| `ML_API_URL` | Cross-Service | Hostname of ML service | `http://rainfludx-ai:8000` (Render Private Network) |
+| `INTERNAL_SERVICE_SECRET` | Cross-Service | Synced with `rainfludx-ai` key | Synced via Render Blueprint |
+| `CORS_ORIGIN` | Cross-Service | Allowed frontend origin | `https://rainfludx-frontend.onrender.com` |
 | `BREVO_API_KEY` | Secret | Transactional email API key | `xkeysib-...` |
-| `BREVO_SENDER_EMAIL` | Plaintext | Verified sender address | `alerts@floodai.org` |
-| `FIREBASE_PROJECT_ID` | Plaintext | FCM project ID | `floodai-24a0f` |
+| `BREVO_SENDER_EMAIL` | Plaintext | Verified sender address | `alerts@rainfludx.org` |
+| `FIREBASE_PROJECT_ID` | Plaintext | FCM project ID | `rainfludx-24a0f` |
 | `FIREBASE_SERVER_KEY` | Secret | Legacy FCM server key | `AAAA...` |
 | `OPENWEATHER_API_KEY` | Secret | OpenWeatherMap API key | `4a...` |
 
@@ -76,9 +76,9 @@ Ensure all changes, including `render.yaml`, `dataset/`, `ml_model/`, `backend/`
 2. Click **New +** > **Blueprint**.
 3. Connect your GitHub/GitLab repository.
 4. Render will parse [render.yaml](file:///o:/flood-ai-project/render.yaml) and display the 3 services:
-   - `floodai-ai`
-   - `floodai-backend`
-   - `floodai-frontend`
+   - `rainfludx-ai`
+   - `rainfludx-backend`
+   - `rainfludx-frontend`
 5. Fill in the required secrets marked `sync: false`:
    - `MONGODB_URI`
    - `GROQ_API_KEY2`
@@ -94,18 +94,18 @@ Once deployment completes, perform the following verification checks:
 
 1. **ML Microservice Health:**
    ```bash
-   curl -I https://floodai-ai.onrender.com/health
+   curl -I https://rainfludx-ai.onrender.com/health
    # Expected: HTTP/2 200 OK {"status":"healthy"}
    ```
 
 2. **Backend API Health:**
    ```bash
-   curl -I https://floodai-backend.onrender.com/api/health
+   curl -I https://rainfludx-backend.onrender.com/api/health
    # Expected: HTTP/2 200 OK {"status":"healthy","database":"connected"}
    ```
 
 3. **Frontend Application:**
-   Navigate to `https://floodai-frontend.onrender.com`.
+   Navigate to `https://rainfludx-frontend.onrender.com`.
    - Verify Liquid Glass theme renders with custom bathymetric background.
    - Verify Geolocation widget prompts or defaults to district selector.
    - Sign in using an administrative or analyst account.
@@ -120,5 +120,5 @@ Once deployment completes, perform the following verification checks:
 |---|---|---|
 | `MongooseServerSelectionError` | MongoDB Atlas IP whitelist blocking Render | Add `0.0.0.0/0` to Atlas Network Access IP List. |
 | `401 Unauthorized` between Backend and ML | `INTERNAL_SERVICE_SECRET` mismatch | Verify Render blueprint correctly mapped `fromService.envVarKey`. |
-| `CORS Error` on frontend API calls | `CORS_ORIGIN` missing or mismatched | Set `CORS_ORIGIN` to exact frontend domain on `floodai-backend`. |
+| `CORS Error` on frontend API calls | `CORS_ORIGIN` missing or mismatched | Set `CORS_ORIGIN` to exact frontend domain on `rainfludx-backend`. |
 | ML Microservice memory limits | Free tier 512MB RAM cap exceeded | Use Gunicorn `--workers 2` (configured in blueprint). |

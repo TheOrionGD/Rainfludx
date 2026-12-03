@@ -144,7 +144,7 @@ async function saveNewLocationBookmark(e) {
     const res = await api('/auth/preferences', 'PUT', { savedLocations: currentSaved });
     if (state.user) {
       state.user.preferences = res.preferences;
-      localStorage.setItem('floodai-user', JSON.stringify(state.user));
+      localStorage.setItem('rainfludx-user', JSON.stringify(state.user));
     }
     toast(`✅ Location "${name}" saved to monitoring list.`);
     toggleAddLocationForm();
@@ -163,7 +163,7 @@ async function deleteSavedLocationBookmark(idx) {
     const res = await api('/auth/preferences', 'PUT', { savedLocations: currentSaved });
     if (state.user) {
       state.user.preferences = res.preferences;
-      localStorage.setItem('floodai-user', JSON.stringify(state.user));
+      localStorage.setItem('rainfludx-user', JSON.stringify(state.user));
     }
     toast('Location bookmark removed.');
     await _loadResidentLocationsList();

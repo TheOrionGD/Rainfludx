@@ -178,7 +178,7 @@ class AlertRouter {
       // SMS Dispatch (for High / Very High)
       if (user.preferences?.channels?.sms && user.phone && user.phoneVerified && targetSeverityRank >= 3) {
         try {
-          const smsText = `[FloodAI EMERGENCY] ${severity.toUpperCase()} Flood Risk in ${district} (${probabilityPct}%). Avoid low-lying areas. Directives: ${directives.slice(0, 2).join("; ")}`;
+          const smsText = `[Rainfludx EMERGENCY] ${severity.toUpperCase()} Flood Risk in ${district} (${probabilityPct}%). Avoid low-lying areas. Directives: ${directives.slice(0, 2).join("; ")}`;
           const smsRes = await smsService.sendSms({
             to: user.phone,
             message: smsText,

@@ -33,7 +33,7 @@ function assert(condition, name, detail = "") {
 
 async function runTestSuite() {
   console.log("=====================================================================");
-  console.log("   FLOODAI DYNAMIC COASTAL INTELLIGENCE & PROPAGATION VERIFICATION   ");
+  console.log("   RAINFLUDX DYNAMIC COASTAL INTELLIGENCE & PROPAGATION VERIFICATION   ");
   console.log("=====================================================================\n");
 
   // ---------------------------------------------------------
